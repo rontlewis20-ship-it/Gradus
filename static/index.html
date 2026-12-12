@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gradus</title>
-<meta name="claude:search" content="Gradus is a one-stop growth app with separate sign-up paths for small businesses and creators, plus a hire-creators brief for businesses, in warm orange and peach colours with illustrated main-street shop scenes on its home page: a Connect page that finds grants, consultants, identity communities such as Black-owned business networks, and local businesses in any city, plus a home page with your next level, a follower ladder, a four-step onboarding, an overview of engagement by follower size, a searchable creator table, an idea studio with hooks, script outlines and a hook checker, a brief form for brands and an editable creator profile. Clean black-and-white layout with a sidebar, grey panels and a yellow accent. Similar to a creator analytics dashboard or influencer marketplace.">
+<meta name="claude:search" content="Gradus is a live, auto-refreshing one-stop growth app whose Connect results look like review cards with photos, ratings and profiles, with separate sign-up paths for small businesses and creators, plus a hire-creators brief for businesses, in warm orange and peach colours with illustrated main-street shop scenes on its home page: a Connect page that finds grants, consultants, identity communities such as Black-owned business networks, and local businesses in any city, plus a home page with your next level, a follower ladder, a four-step onboarding, an overview of engagement by follower size, a searchable creator table, an idea studio with hooks, script outlines and a hook checker, a brief form for brands and an editable creator profile. Clean black-and-white layout with a sidebar, grey panels and a yellow accent. Similar to a creator analytics dashboard or influencer marketplace.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -193,6 +193,102 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
 .ldiag .ladder li{position:relative;background:var(--bg)}
 .ldiag .ladder li::before{content:"";position:absolute;left:-26px;top:50%;width:22px;height:4px;border-radius:2px;background:var(--mute);opacity:.35}
 .ldiag .ladder li.you::before{background:var(--acc);opacity:1}
+/* news */
+.news{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:stretch}
+.outlook{border-radius:22px;background:var(--ink);color:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.outlook .oi{aspect-ratio:16/8;background:linear-gradient(140deg,var(--acc),#e8644f);display:grid;place-items:center;overflow:hidden}
+.outlook .oi img{width:100%;height:100%;object-fit:cover}
+.outlook .oi b{font-size:clamp(48px,6vw,76px);letter-spacing:-.05em;color:#fff;line-height:1}
+.outlook div.ob{padding:22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.outlook .k{font-size:13px;opacity:.7}
+.outlook h3{font-size:24px;line-height:1.15}
+.outlook .fig{font-size:clamp(34px,4vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--acc)}
+.outlook p{opacity:.85;font-size:15px}.outlook a.btn{align-self:flex-start;margin-top:auto;background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.nlist{display:flex;flex-direction:column;gap:10px}
+.na{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:10px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;align-items:center}
+.na:hover{border-color:var(--mute)}
+.na .th{width:112px;height:84px;border-radius:10px;overflow:hidden;background:var(--plane);display:grid;place-items:center;font-weight:700;font-size:22px;color:var(--mute)}
+.na .th img{width:100%;height:100%;object-fit:cover}
+.na small{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}.na small img{width:14px;height:14px;border-radius:3px}
+.na b{display:block;line-height:1.25;margin:3px 0;font-size:16px}
+.na p{font-size:14px;color:var(--mute);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.na.sk{height:106px;border:0}
+.dstat{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3fae5a;margin-right:6px;vertical-align:1px}
+.upd{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px}.upd summary{cursor:pointer;font-weight:600;min-height:28px}
+.upd ul{list-style:none;margin:10px 0 0;padding:0;max-height:240px;overflow:auto}.upd li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}.upd li small{color:var(--mute);margin-right:8px}
+/* market check */
+.mkf{display:flex;flex-direction:column;gap:16px}.mkf .cgrid .full{grid-column:1/-1}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.mko{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.mverd{background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(20px,3vw,30px)}.mverd span{font-size:13px;opacity:.7}.mverd p{font-size:clamp(18px,2vw,22px);line-height:1.35;margin-top:6px}
+.mgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;align-items:start}
+.mbox{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg)}.mbox h3{margin-bottom:12px}
+.comp{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.comp:first-of-type{border-top:0}
+.comp .av,.sup .av{background:var(--plane);color:var(--ink)}.comp b{display:block;line-height:1.2}.comp small{color:var(--mute);font-size:13px}.comp .rc{font-weight:600;font-size:14px;text-align:right}.comp .rc a{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.sig{list-style:none;padding:0;margin:0}.sig li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}.sig li:first-child{border-top:0}.sig a{font-size:12px;color:var(--mute);margin-left:6px}
+.steps2{counter-reset:s;list-style:none;padding:0;margin:0}.steps2 li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0}
+.steps2 li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-weight:700}
+.steps2 b{display:block}.steps2 p{color:var(--mute);font-size:15px}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stage{background:var(--soft);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}.stage small{color:var(--mute);font-size:13px}.stage b{font-size:18px;line-height:1.2}.stage ul{margin:0;padding-left:18px;font-size:14px}.stage .tg{margin-top:auto;font-size:13px;background:var(--bg);border-radius:10px;padding:8px 10px}
+.stage:first-child{background:var(--plane)}
+.gapl{display:flex;flex-wrap:wrap;gap:8px}.gapl span{padding:6px 12px;border-radius:999px;background:var(--plane);font-size:14px}
+.sups{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sup{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.sup header{display:flex;gap:10px;align-items:center}.sup header b{display:block;line-height:1.2}.sup header small{font-size:12px;color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.sup .btn{min-height:36px;padding:0 14px;font-size:14px}
+.sup p{font-size:14px;color:var(--mute)}.sup .ct{font-size:13px;word-break:break-word}.sup .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.deals{width:100%;border-collapse:collapse;font-size:14px}.deals th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:0 10px 8px 0;text-transform:uppercase;letter-spacing:.05em}
+.deals td{padding:12px 10px 12px 0;border-top:1px solid var(--line);vertical-align:top}.deals td b{display:block}.deals td small{color:var(--mute)}
+.amt{font-weight:700;font-size:16px;white-space:nowrap}.dk{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--plane);white-space:nowrap}
+.dk.vc{background:var(--acc);color:var(--accink)}.dk.pe{background:var(--ink);color:var(--bg)}
+.dtake{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+.dwrap{overflow-x:auto}
+@media(max-width:700px){.deals thead{display:none}.deals tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}.deals td{border:0;padding:0}.deals td:nth-child(n+3){grid-column:1/-1}}
+.mkmsg{display:flex;gap:10px;align-items:center}
+@media(max-width:900px){.mgrid,.stages{grid-template-columns:minmax(0,1fr)}}
+/* review cards */
+.lc.rv{display:grid;grid-template-columns:minmax(150px,34%) minmax(0,1fr);gap:0;padding:0;overflow:hidden;container-type:inline-size;background:var(--bg)}
+.rv .media{position:relative;min-height:100%;background:var(--plane)}
+.rv .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv .media.ill{display:flex;align-items:flex-end;background:#ffe2bf}.rv .media.ill svg{width:100%;height:100%;object-fit:cover}
+.media .cnt{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:600;background:#0008;color:#fff;padding:3px 8px;border-radius:999px}
+.media.mono,.mono{display:grid;place-items:center;align-content:center;gap:8px;background:linear-gradient(150deg,var(--acc),#e8644f);color:#fff;min-height:180px}
+.media.mono span,.mono span{font-size:34px;font-weight:700;letter-spacing:-.03em}.media.mono svg{width:26px;height:26px;opacity:.8}
+.media.sk,.skl i{background:linear-gradient(90deg,var(--soft),var(--plane),var(--soft));background-size:200% 100%;animation:sh 1.2s linear infinite}
+.skl{display:flex;flex-direction:column;gap:8px;margin:10px 0}.skl i{display:block;height:12px;border-radius:6px}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.media.sk,.skl i{animation:none}}
+.rb{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.rh h3{margin:2px 0 4px;font-size:20px;display:flex;align-items:center;gap:8px}
+.fav{width:20px;height:20px;border-radius:5px;flex:none}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px}.rate span{color:var(--mute)}.rate a{color:var(--mute);font-size:13px}
+.rate .stars{width:80px;height:16px;background:linear-gradient(90deg,#f2a024 var(--p),var(--line) 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z'/%3E%3C/svg%3E") repeat-x left/16px 16px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z'/%3E%3C/svg%3E") repeat-x left/16px 16px}
+.rate.big .stars{width:110px;height:22px;-webkit-mask-size:22px 22px;mask-size:22px 22px}.rate.big b{font-size:20px}
+.rb .tag{font-size:15px;color:var(--ink)}
+.rv blockquote,.pd blockquote{margin:2px 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px;line-height:1.45}
+.rv cite,.pd cite{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:6px}.pd cite a{color:var(--mute)}
+.hl{display:flex;flex-wrap:wrap;gap:6px}.hl span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--plane)}
+.rv dl{margin:4px 0 0}
+.rv .links{margin-top:6px}.rv .links .btn.ink{margin-left:0}
+@container (max-width:520px){.lc.rv{grid-template-columns:minmax(0,1fr)}.rv .media{aspect-ratio:16/9;min-height:0}}
+.pd{width:min(980px,calc(100vw - 32px));max-height:calc(100vh - 48px);border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 24px 80px #2b1a1255}
+.pd::backdrop{background:#2b1a1288}
+.pdx{position:sticky;top:12px;float:right;margin:12px 12px 0 0;z-index:2}
+.gal{background:var(--plane)}.gal>img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover}.gal .ill svg{display:block;width:100%;max-height:340px}.gal .mono{min-height:220px}
+.thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto;background:var(--soft)}.thumbs button{all:unset;cursor:pointer;flex:none;width:84px;height:60px;border-radius:8px;overflow:hidden}.thumbs img{width:100%;height:100%;object-fit:cover}.thumbs button:focus-visible{outline:2px solid var(--ink)}
+.pdh{padding:22px clamp(18px,3vw,32px) 0;display:flex;flex-direction:column;gap:8px}.pdh h2{font-size:clamp(26px,3vw,36px)}.pdh .tag{color:var(--mute);font-size:17px}
+.pdg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px;padding:10px clamp(18px,3vw,32px) 32px}
+.pdg h3{font-size:15px;margin:22px 0 8px}
+.pdg aside{background:var(--soft);border-radius:16px;padding:18px;align-self:start;margin-top:22px}
+.pdg aside dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14px}.pdg aside dt{color:var(--mute)}.pdg aside dd{margin:0}
+.pda{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.svc{columns:2;margin:0;padding-left:18px}.svc li{margin-bottom:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ok,.gk{list-style:none;padding:0;margin:0}.ok li,.gk li{padding:6px 0 6px 26px;position:relative;font-size:15px}
+.ok li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:700}.gk li::before{content:"i";position:absolute;left:4px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--plane);font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+@media(max-width:700px){.pdg,.two{grid-template-columns:minmax(0,1fr)}.svc{columns:1}.gal>img{aspect-ratio:16/10}}
 /* onboarding */
 .ob{max-width:720px;margin:0 auto}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:36px}
@@ -287,6 +383,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
  .homehero,.reads,.cres.withmap{grid-template-columns:minmax(0,1fr)}
  .mapwrap{position:static}#map{height:320px}
  .opps,.pics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .news{grid-template-columns:minmax(0,1fr)}
  .join{grid-template-columns:minmax(0,1fr)}
  .nl{grid-template-columns:minmax(0,1fr)}
  .rd.feat{grid-row:auto}
@@ -306,6 +403,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
  .gen{grid-template-columns:minmax(0,1fr)}
  .cgrid,.lc .track2{grid-template-columns:minmax(0,1fr)}
  .pic b{font-size:17px}
+ .na{grid-template-columns:84px minmax(0,1fr)}.na .th{width:84px;height:70px}
  .gen select{width:100%}
  .bd{grid-template-columns:minmax(0,1fr)}
  .ladder li{grid-template-columns:34px minmax(0,1fr) 64px}.ladder .bar{display:none}
@@ -352,6 +450,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <div class="jc"><span class="pill">For creators</span><h3>I'm a creator</h3><p>Grow your audience with ideas and hook checks, climb the ladder and get matched with businesses that hire creators.</p><button class="btn" type="button" data-role="Creator">Sign up as a creator</button></div>
   <div class="jc"><span class="pill">For businesses hiring</span><h3>I want to work with creators</h3><p>Send a brief and get matched with creators in your niche whose audiences actually engage.</p><a class="btn" href="#brands">Send a brief</a></div>
  </div>
+ <div class="head" style="margin-top:44px"><div><h2>What's working right now</h2><p>Live articles from major publications on growing your business and your social accounts.</p></div><span class="note" id="newsUp"></span></div>
+ <div class="news"><article class="outlook" id="outlook"></article><div class="nlist" id="nlist"></div></div>
  <div class="head" style="margin-top:44px"><div><h2>Small shops, big starts</h2><p>Every business on your street started with one customer.</p></div></div>
  <div class="pics" id="pics"></div>
  <div class="head" style="margin-top:40px"><div><h2 id="oppTitle">Opportunities near you</h2><p>Live search across the web, filtered to your city and your communities.</p></div><a class="btn" href="#connect">Open Connect</a></div>
@@ -368,7 +468,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
  <div class="cards" id="friends"></div>
  <div class="head" style="margin-top:40px"><div><h2>What the next level is reading</h2></div></div>
  <div class="reads" id="reads"></div>
- <p class="note" style="margin-top:16px">Creator figures are sample data.</p>
+ <p class="note samplenote" style="margin-top:16px">Creator figures are sample data.</p>
 </section>
 
 <!-- CONNECT -->
@@ -404,7 +504,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
  </div>
  <div class="ldiag" id="ld-creator" role="tabpanel"><div class="lfig" id="lf-creator"></div><ol class="ladder" id="lad-creator"></ol></div>
  <div class="ldiag biz" id="ld-biz" role="tabpanel" hidden><div class="lfig" id="lf-biz"></div><ol class="ladder" id="lad-biz"></ol></div>
- <p class="note" style="margin-top:16px">Sample data.</p>
+ <p class="note samplenote" style="margin-top:16px">Sample data.</p>
 </section>
 
 <!-- ONBOARDING -->
@@ -420,13 +520,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <section class="page" id="p-overview">
  <div class="head"><div>
   <h1>Small accounts.<br>Real engagement. Actual data.</h1>
-  <p>Every creator and small business here has between 1,000 and 15,000 followers and is growing. See how they earn attention, what they post, and where your account fits.</p>
+  <p id="ovIntro">Every creator and small business here has between 1,000 and 15,000 followers and is growing. See how they earn attention, what they post, and where your account fits.</p>
  </div></div>
  <div class="hero">
   <div class="figs" id="figs"></div>
   <div class="chart">
-   <h2>The smaller the account, the higher the engagement</h2>
-   <p class="note">Average engagement rate by follower size</p>
+   <h2 id="tierTitle">The smaller the account, the higher the engagement</h2>
+   <p class="note" id="tierSub">Average engagement rate by follower size</p>
    <div id="tiers"></div>
   </div>
  </div>
@@ -442,12 +542,31 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
    <a class="btn pri" href="#ideas" style="align-self:start">Open idea studio</a>
   </div>
  </div>
- <p class="note" style="margin-top:16px">Creator figures are sample data.</p>
+ <p class="note samplenote" style="margin-top:16px">Creator figures are sample data.</p>
+ <div class="mk" id="market">
+  <div class="head" style="margin:44px 0 18px"><div><span class="eyebrow">Live market check</span><h2>How you can compete and scale</h2><p>Describe a business you run or plan to open, or your creator account. Gradus searches the web live for the top businesses and creators in your area, then gives you a plan to improve, compete and scale, plus who in your city and region can help.</p></div></div>
+  <form class="card mkf" id="mkForm">
+   <div class="seg" id="mkKind"><button type="button" aria-pressed="true" data-k="business">Small business</button><button type="button" aria-pressed="false" data-k="creator">Creator account</button></div>
+   <div class="cgrid">
+    <div><label for="mkName" id="mkNameL">Business name (or idea)</label><input id="mkName"></div>
+    <div><label for="mkInd">Industry</label><input id="mkInd" placeholder="e.g. bakery, fitness coaching, skincare"></div>
+    <div><label for="mkCity">City or region</label><input id="mkCity" list="cities"></div>
+    <div><label for="mkPlat">Main platform</label><select id="mkPlat"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>LinkedIn</option><option>X</option><option>Pinterest</option></select></div>
+    <div><label for="mkFol">Followers now</label><input id="mkFol" type="number" min="0" inputmode="numeric"></div>
+    <div><label for="mkGoal">Follower goal</label><input id="mkGoal" type="number" min="0" inputmode="numeric"></div>
+    <div class="full"><label for="mkDesc">Describe it in a sentence</label><input id="mkDesc" placeholder="e.g. Vegan pastries and coffee, opening near downtown"></div>
+    <div class="full"><label>Communities (finds support groups for you)</label><div class="chips" id="mkComms"></div></div>
+   </div>
+   <div class="acts"><button class="btn pri" type="submit" id="mkGo">Check my market</button><span class="note" id="mkMsg"></span></div>
+  </form>
+  <div id="mkOut"></div>
+ </div>
 </section>
 
 <!-- CREATORS -->
 <section class="page" id="p-creators">
- <div class="head"><div><h1>Directory</h1><p>Creators and small businesses in the network: followers, engagement and average views.</p></div></div>
+ <div class="head"><div><h1>Directory</h1><p id="dirIntro">Creators and small businesses in the network: followers, engagement and average views.</p></div><div class="dstat"><span class="note" id="dirStat">Sample data</span><button class="btn live" hidden type="button" id="dirRef">Refresh now</button></div></div>
+ <details class="upd live" hidden id="upd"><summary>Recent updates <span id="updN"></span></summary><ul id="updL"></ul></details>
  <div class="tools">
   <input id="q" type="search" placeholder="Search name, handle or niche" aria-label="Search creators">
   <div class="seg" id="ktype"></div><div class="seg" id="plat"></div>
@@ -455,10 +574,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <span class="note" id="count"></span>
  </div>
  <div class="scroll"><table class="stack">
-  <thead><tr><th>Account</th><th>Platform</th><th>Niche</th><th class="num"><button data-s="f">Followers</button></th><th class="num"><button data-s="e">Engagement ↓</button></th><th class="num"><button data-s="v">Avg views</button></th></tr></thead>
+  <thead><tr><th>Account</th><th>Platform</th><th>Niche</th><th class="num"><button data-s="f">Followers</button></th><th class="num"><button data-s="e">Engagement ↓</button></th><th class="num" id="thV"><button data-s="v">Avg views</button></th></tr></thead>
   <tbody id="rows"></tbody>
  </table></div>
- <p class="note" style="margin-top:16px">Sample data. Click a column heading to sort.</p>
+ <p class="note samplenote" style="margin-top:16px">Sample data. Click a column heading to sort.</p>
 </section>
 
 <!-- IDEAS -->
@@ -553,6 +672,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 </section>
 </main>
 </div>
+<dialog class="pd" id="pdlg" aria-label="Profile"><button class="btn pdx" id="pdX" type="button" aria-label="Close">Close</button><div id="pdBody"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -626,28 +746,39 @@ const C=NAMES.map((n,i)=>{
  const ni=NICHES[i%NICHES.length],k=i%3===2&&(bizUsed[ni]||0)<2?'biz':'creator';if(k==='biz')n=BIZ[ni][(bizUsed[ni]=(bizUsed[ni]||0)+1)-1];
  return{n,k,h:'@'+n.toLowerCase().replace(/&/g,'and').replace(/\s+/g,k==='biz'?'':'.').replace(/[^a-z.]/g,''),p,ni,f,e:Math.round(e*10)/10,v:Math.round(v/10)*10};
 });
-const TP=c=>`<span class="tp${c.k==='biz'?' biz':''}">${c.k==='biz'?'Small business':'Creator'}</span>`;
-const avg=a=>a.reduce((s,x)=>s+x,0)/(a.length||1);
-const TIERS=[['1k – 2.5k',0,2500],['2.5k – 5k',2500,5000],['5k – 10k',5000,10000],['10k – 15k',10000,1e9]];
-const tierAvg=TIERS.map(([l,a,b])=>({l,e:avg(C.filter(c=>c.f>=a&&c.f<b).map(c=>c.e)),n:C.filter(c=>c.f>=a&&c.f<b).length}));
+const TP=c=>`<span class="tp${c.k==='biz'?' biz':''}">${KL(c)}</span>`;
+const avg=a=>{a=a.filter(x=>typeof x==='number'&&isFinite(x));return a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN};
+const pe=x=>typeof x==='number'&&isFinite(x)?x.toFixed(1)+'%':'—';
+const KL=c=>c.k==='biz'?(LIVEDATA?'Business':'Small business'):'Creator';
+let LIVEDATA=false;
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}};
+let TIERS,tierAvg;
+function calcTiers(){TIERS=LIVEDATA?[['Under 100k',0,1e5],['100k – 1M',1e5,1e6],['1M – 10M',1e6,1e7],['10M+',1e7,Infinity]]:[['1k – 2.5k',0,2500],['2.5k – 5k',2500,5000],['5k – 10k',5000,10000],['10k – 15k',10000,1e9]];
+ tierAvg=TIERS.map(([l,a,b])=>({l,e:avg(C.filter(c=>c.f>=a&&c.f<b).map(c=>c.e)),n:C.filter(c=>c.f>=a&&c.f<b).length}))}
+calcTiers();
 
 /* ---------- overview ---------- */
+function renderOverview(){
 const reach=C.reduce((s,c)=>s+c.f,0), er=avg(C.map(c=>c.e));
-$('#figs').innerHTML=[['Creators in the network',C.length,'growing accounts'],['Combined reach',fmt(reach),'followers'],['Average engagement',er.toFixed(1)+'%','vs about 1–3% for large accounts']].map(([l,v,s])=>`<div class="fig"><small>${l}</small><b>${v}</b><em>${s}</em></div>`).join('');
-const maxE=Math.max(...tierAvg.map(t=>t.e));
-$('#tiers').innerHTML=tierAvg.map((t,i)=>`<div class="tier"><span>${t.l}</span><div class="track"><div class="fill${i===0?' top':''}" style="width:${t.e/maxE*100}%">${t.e.toFixed(1)}%</div></div></div>`).join('')+`<p class="note">Followers · ${tierAvg.map(t=>t.n).join(' / ')} accounts per group</p>`;
-$('#lb').innerHTML=[...C].sort((a,b)=>b.e-a.e).slice(0,5).map((c,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(c.n)} ${TP(c)}</b><small>${esc(c.ni)} · ${c.p} · ${fmt(c.f)} followers</small></div><span class="er">${c.e.toFixed(1)}%</span></li>`).join('');
+$('#figs').innerHTML=[[LIVEDATA?'Accounts tracked':'Creators in the network',C.length,LIVEDATA?'found on the web':'growing accounts'],['Combined reach',fmt(reach),'followers'],['Average engagement',pe(er),LIVEDATA?'where reported':'vs about 1–3% for large accounts']].map(([l,v,s])=>`<div class="fig"><small>${l}</small><b>${v}</b><em>${s}</em></div>`).join('');
+const useE=tierAvg.filter(t=>isFinite(t.e)).length>=2,val=t=>useE?(isFinite(t.e)?t.e:0):t.n,maxE=Math.max(1e-9,...tierAvg.map(val));
+$('#tierTitle').textContent=useE?'The smaller the account, the higher the engagement':'How big the accounts are';$('#tierSub').textContent=useE?'Average engagement rate by follower size'+(LIVEDATA?', where reported':''):'Number of accounts by follower size';
+$('#tiers').innerHTML=tierAvg.map((t,i)=>`<div class="tier"><span>${t.l}</span><div class="track"><div class="fill${i===0?' top':''}" style="width:${val(t)/maxE*100}%">${useE?pe(t.e):t.n}</div></div></div>`).join('')+`<p class="note">Followers · ${tierAvg.map(t=>t.n).join(' / ')} accounts per group</p>`;
+$('#lb').innerHTML=[...C].sort((a,b)=>(isFinite(b.e)?b.e:-1)-(isFinite(a.e)?a.e:-1)||b.f-a.f).slice(0,5).map((c,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(c.n)} ${TP(c)}</b><small>${esc(c.ni)} · ${c.p} · ${fmt(c.f)} followers</small></div><span class="er">${isFinite(c.e)?pe(c.e):fmt(c.f)}</span></li>`).join('');
+}
+renderOverview();
 
 /* ---------- creators table ---------- */
 let pf='All',kf='all',sk='e',sd=-1;
-$('#ktype').innerHTML=[['all','All'],['creator','Creators'],['biz','Small businesses']].map(([k,l])=>`<button type="button" aria-pressed="${k==='all'}" data-k="${k}">${l}</button>`).join('');
+$('#ktype').innerHTML=[['all','All'],['creator','Creators'],['biz','Businesses']].map(([k,l])=>`<button type="button" aria-pressed="${k==='all'}" data-k="${k}">${l}</button>`).join('');
 $('#ktype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kf=b.dataset.k;$('#ktype').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rows()});
-$('#plat').innerHTML=['All',...PLATS].map(p=>`<button type="button" aria-pressed="${p==='All'}" data-p="${p}">${p}</button>`).join('');
+function platSeg(){const ps=LIVEDATA?[...new Set(C.map(c=>c.p))].sort():PLATS;if(pf!=='All'&&!ps.includes(pf))pf='All';$('#plat').innerHTML=['All',...ps].map(p=>`<button type="button" aria-pressed="${p===pf}" data-p="${esc(p)}">${esc(p)}</button>`).join('')}
+platSeg();
 $('#niche').innerHTML='<option value="">All niches</option>'+NICHES.map(n=>`<option>${n}</option>`).join('');
 function rows(){
  const q=$('#q').value.trim().toLowerCase(),ni=$('#niche').value;
  const list=C.filter(c=>(kf==='all'||c.k===kf)&&(pf==='All'||c.p===pf)&&(!ni||c.ni===ni)&&(!q||(c.n+c.h+c.ni).toLowerCase().includes(q))).sort((a,b)=>(a[sk]-b[sk])*sd);
- $('#rows').innerHTML=list.map(c=>`<tr><td><div class="who"><div class="av">${initials(c.n)}</div><div><b>${esc(c.n)}</b><small>${esc(c.h)} ${TP(c)}</small></div></div></td><td>${c.p}</td><td><span class="pill">${esc(c.ni)}</span></td><td class="num">${fmt(c.f)}</td><td class="num"><div class="erc${c.e>=8?' hi':''}"><span class="mini"><i style="width:${c.e/12*100}%"></i></span>${c.e.toFixed(1)}%</div></td><td class="num">${fmt(c.v)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">No accounts match those filters.</td></tr>';
+ $('#rows').innerHTML=list.map(c=>`<tr><td><div class="who"><div class="av">${initials(c.n)}</div><div><b>${esc(c.n)}</b><small>${esc(c.h)} ${TP(c)}</small></div></div></td><td>${c.p}</td><td><span class="pill">${esc(c.ni)}</span></td><td class="num">${fmt(c.f)}</td><td class="num"><div class="erc${c.e>=8?' hi':''}"><span class="mini"><i style="width:${isFinite(c.e)?Math.min(100,c.e/12*100):0}%"></i></span>${pe(c.e)}</div></td><td class="num">${c.src?`<a href="${esc(safeUrl(c.src))}" target="_blank" rel="noopener">${esc(hostOf(c.src))}</a>`:fmt(c.v)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">No accounts match those filters.</td></tr>';
  $('#count').textContent=list.length+' of '+C.length;
  document.querySelectorAll('th button').forEach(b=>{b.textContent=b.textContent.replace(/ [↑↓]$/,'')+(b.dataset.s===sk?(sd<0?' ↓':' ↑'):'')});
 }
@@ -749,13 +880,13 @@ function tab(t){document.querySelectorAll('#ideaTabs button').forEach(b=>b.setAt
 $('#ideaTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
 
 /* ---------- brands ---------- */
-const small=avg(C.filter(c=>c.f<5000).map(c=>c.e)),mid=avg(C.filter(c=>c.f>=5000&&c.f<10000).map(c=>c.e)),big=avg(C.filter(c=>c.f>=10000).map(c=>c.e));
-$('#cmp').innerHTML=[['Under 5k',small],['5k – 10k',mid],['10k – 15k',big]].map(([l,v])=>`<div><span>${l}</span><i style="width:${v/small*100}%"></i><b>${v.toFixed(1)}%</b></div>`).join('');
-const SIZES=[['Any size',0,1e9],['Under 2.5k',0,2500],['2.5k – 5k',2500,5000],['5k – 15k',5000,1e9]];
-$('#bSize').innerHTML=SIZES.map((s,i)=>`<button type="button" class="chip" aria-pressed="${i===0}">${s[0]}</button>`).join('');
+function renderCmp(){const T=tierAvg.filter(t=>isFinite(t.e)),top=Math.max(1e-9,...T.map(t=>t.e));$('#cmp').innerHTML=T.length?T.map(t=>`<div><span>${t.l}</span><i style="width:${t.e/top*100}%"></i><b>${pe(t.e)}</b></div>`).join(''):'<p class="note" style="color:inherit">Engagement data appears here once sources report it.</p>'}
+renderCmp();
+let SIZES;function renderSizes(){SIZES=LIVEDATA?[['Any size',0,Infinity],['Under 100k',0,1e5],['100k – 1M',1e5,1e6],['1M+',1e6,Infinity]]:[['Any size',0,1e9],['Under 2.5k',0,2500],['2.5k – 5k',2500,5000],['5k – 15k',5000,1e9]];$('#bSize').innerHTML=SIZES.map((s,i)=>`<button type="button" class="chip" aria-pressed="${i===0}">${s[0]}</button>`).join('')}
+renderSizes();
 $('#bNiche').value='AI & tech';
 function matched(){const sz=SIZES.find(s=>s[0]===chipVal($('#bSize'))[0])||SIZES[0];return C.filter(c=>c.k==='creator'&&c.ni===$('#bNiche').value&&c.f>=sz[1]&&c.f<sz[2])}
-function matchBrief(){const m=matched();$('#match').innerHTML=`<b>${m.length} matching creator${m.length===1?'':'s'}</b>${m.slice(0,4).map(c=>`<span class="pill">${esc(c.n)} · ${c.e.toFixed(1)}%</span>`).join('')}`}
+function matchBrief(){const m=matched();$('#match').innerHTML=`<b>${m.length} matching creator${m.length===1?'':'s'}</b>${m.slice(0,4).map(c=>`<span class="pill">${esc(c.n)} · ${pe(c.e)}</span>`).join('')}`}
 $('#bNiche').addEventListener('change',matchBrief);matchBrief();
 $('#brief').addEventListener('submit',e=>{
  e.preventDefault();const b={brand:$('#bName').value.trim(),email:$('#bMail').value.trim(),niche:$('#bNiche').value,budget:$('#bBudget').value,size:chipVal($('#bSize'))[0],goal:$('#bGoal').value.trim(),at:new Date().toLocaleString()};
@@ -768,13 +899,13 @@ let friends=load('gradus.friends',[]),scope='niche';
 const meRow=()=>({k:P.role==='Creator'?'creator':'biz',n:(P.role==='Creator'?P.name:P.biz)||'You',h:P.handle,p:P.plat,ni:P.niche,f:P.fol,e:P.er,you:1});
 function pool(all){return C.filter(c=>all||c.ni===P.niche)}
 function ahead(){const a=pool(scope==='all').filter(c=>c.f>P.fol).sort((x,y)=>x.f-y.f);return a.length?a:C.filter(c=>c.f>P.fol).sort((x,y)=>x.f-y.f)}
-const card=(c,act)=>`<div class="cc"><div class="top"><div class="av">${initials(c.n)}</div><div><b>${esc(c.n)}</b><small>${esc(c.h)} · ${c.p}</small><div style="margin-top:4px">${TP(c)}</div></div></div><dl><dt>Followers</dt><dd>${fmt(c.f)}</dd><dt>Engagement</dt><dd>${c.e.toFixed(1)}%</dd><dt>Avg views</dt><dd>${fmt(c.v)}</dd></dl>${act}</div>`;
+const card=(c,act)=>`<div class="cc"><div class="top"><div class="av">${initials(c.n)}</div><div><b>${esc(c.n)}</b><small>${esc(c.h)} · ${c.p}</small><div style="margin-top:4px">${TP(c)}</div></div></div><dl><dt>Followers</dt><dd>${fmt(c.f)}</dd><dt>Engagement</dt><dd>${pe(c.e)}</dd><dt>${c.src?'Source':'Avg views'}</dt><dd>${c.src?`<a href="${esc(safeUrl(c.src))}" target="_blank" rel="noopener">${esc(hostOf(c.src))}</a>`:fmt(c.v)}</dd></dl>${act}</div>`;
 function renderHome(){
  const up=ahead().slice(0,4),below=C.filter(c=>c.f<=P.fol).sort((a,b)=>b.f-a.f).slice(0,2);
  const rungs=[...below.reverse(),meRow(),...up.slice(0,3)];
- $('#climb').innerHTML=rungs.map(c=>`<div class="rung${c.you?' you':''}"><div class="av">${esc(initials(c.n))}</div><div><b>${c.you?'You':esc(c.n)}</b><small>${c.k==='biz'?'Small business':'Creator'} · ${esc(c.ni)}</small></div><small>${fmt(c.f)}</small></div>`).join('');
+ $('#climb').innerHTML=rungs.map(c=>`<div class="rung${c.you?' you':''}"><div class="av">${esc(initials(c.n))}</div><div><b>${c.you?'You':esc(c.n)}</b><small>${KL(c)} · ${esc(c.ni)}</small></div><small>${fmt(c.f)}</small></div>`).join('');
  $('#nextLvl').innerHTML=up.map(c=>card(c,`<div class="gap">${fmt(c.f-P.fol)} followers ahead of you</div>`)).join('')||'<p class="note">You are at the top of this niche.</p>';
- const peers=C.filter(c=>Math.abs(c.f-P.fol)<1500&&!up.includes(c)).slice(0,4);
+ const peers=C.filter(c=>c.f>=P.fol*0.5&&c.f<=P.fol*2&&!up.includes(c)).slice(0,4);
  $('#friends').innerHTML=peers.map(c=>card(c,`<button class="btn" type="button" data-fr="${esc(c.h)}" aria-pressed="${friends.includes(c.h)}">${friends.includes(c.h)?'Following':'Follow'}</button>`)).join('')||'<p class="note">No creators at your level yet.</p>';
 }
 $('#friends').addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!b)return;const h=b.dataset.fr;friends=friends.includes(h)?friends.filter(x=>x!==h):[...friends,h];save('gradus.friends',friends);renderHome()});
@@ -794,8 +925,8 @@ function renderLadder(){
   const L=[...pool(scope==='all').filter(c=>c.k===k),...(me.k===k?[me]:[])].sort((a,b)=>b.f-a.f),mx=Math.max(1,...L.map(c=>c.f)),pos=L.findIndex(c=>c.you),others=L.filter(c=>!c.you);
   const name=k==='biz'?'small businesses':'creators';
   $('#ls-'+k).textContent=`${others.length} ${name} in ${where}${me.k===k?' · you\'re #'+(pos+1):''}`;
-  $('#lf-'+k).innerHTML=[[others.length,name.charAt(0).toUpperCase()+name.slice(1)],[others.length?avg(others.map(c=>c.e)).toFixed(1)+'%':'–','Average engagement'],[me.k===k?(pos?fmt(L[pos-1].f-me.f):'Top'):(others[0]?fmt(others[0].f):'–'),me.k===k?(pos?'Followers to your next rung':'You lead this ladder'):'Followers at the top']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
-  $('#lad-'+k).innerHTML=L.length?L.map((c,i)=>`<li class="${c.you?'you':''}"><span class="lv">#${i+1}</span><div><b>${c.you?'You · '+esc(c.n):esc(c.n)}</b><small>${esc(c.ni)} · ${c.p} · ${c.e.toFixed(1)}%</small></div><div class="bar"><i style="width:${c.f/mx*100}%"></i></div><span class="num">${fmt(c.f)}</span></li>`).join(''):`<li><span></span><div>No ${name} in ${esc(where)} yet. Switch to Everyone.</div></li>`;
+  $('#lf-'+k).innerHTML=[[others.length,name.charAt(0).toUpperCase()+name.slice(1)],[pe(avg(others.map(c=>c.e))),'Average engagement'],[me.k===k?(pos?fmt(L[pos-1].f-me.f):'Top'):(others[0]?fmt(others[0].f):'–'),me.k===k?(pos?'Followers to your next rung':'You lead this ladder'):'Followers at the top']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
+  $('#lad-'+k).innerHTML=L.length?L.map((c,i)=>`<li class="${c.you?'you':''}"><span class="lv">#${i+1}</span><div><b>${c.you?'You · '+esc(c.n):esc(c.n)}</b><small>${esc(c.ni)} · ${c.p} · ${pe(c.e)}</small></div><div class="bar"><i style="width:${c.f/mx*100}%"></i></div><span class="num">${fmt(c.f)}</span></li>`).join(''):`<li><span></span><div>No ${name} in ${esc(where)} yet. Switch to Everyone.</div></li>`;
  });
  if(!lview)showLadder(me.k);
 }
@@ -836,6 +967,65 @@ async function loadTrends(){$('#trends').innerHTML='<p class="note"><span class=
  try{const d=await api('/api/trends',creator());$('#trends').innerHTML=d.trends.map(t=>tcard(t.title,t.summary+' '+t.angle,t.source_url)).join('')||'<p class="note">Nothing new found this week.</p>'}catch(err){$('#trends').innerHTML=`<p class="note">${esc(err.message)}</p>`}}
 async function loadBrands(){$('#pitch').innerHTML='<p class="note"><span class="spin"></span>Searching…</p>';
  try{const d=await api('/api/brands',creator());$('#pitch').innerHTML=d.brands.map(b=>tcard(b.name,b.what+' '+b.pitch,b.source_url)).join('')||'<p class="note">No brands found. Try again later.</p>'}catch(err){$('#pitch').innerHTML=`<p class="note">${esc(err.message)}</p>`}}
+function outlookCard(o,live){
+ if(!o)return`<div class="oi"><b>$480B</b></div><div class="ob"><span class="k">Creator economy outlook · Goldman Sachs Research</span><h3>The creator economy could approach half a trillion dollars by 2027</h3><p>Goldman Sachs Research projected the total creator economy, everything from brand deals to ad revenue shares and subscriptions, could reach about $480 billion by 2027.</p><p class="note" style="color:inherit;opacity:.6">${live?'Live source could not be loaded right now.':'The live version links to the latest coverage when the Gradus server is running.'}</p></div>`;
+ return`<div class="oi">${o.image?`<img src="${esc(safeUrl(o.image))}" alt="" referrerpolicy="no-referrer">`:`<b>${esc(o.figure||'2027')}</b>`}</div><div class="ob"><span class="k">Creator economy outlook · ${esc(o.publication)}</span>${o.figure?`<span class="fig">${esc(o.figure)}</span>`:''}<h3>${esc(o.title)}</h3><p>${esc(o.summary)}${o.measures?` <span style="opacity:.7">(${esc(o.measures)}${o.year?', '+esc(o.year):''})</span>`:''}</p><a class="btn" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Read the article</a></div>`}
+const art=a=>`<a class="na" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener"><span class="th">${a.image?`<img src="${esc(safeUrl(a.image))}" alt="" loading="lazy" referrerpolicy="no-referrer">`:esc((a.publication||'?')[0])}</span><span><small>${a.favicon?`<img src="${esc(safeUrl(a.favicon))}" alt="" referrerpolicy="no-referrer">`:''}${esc(a.publication)} · ${esc(a.topic)}</small><b>${esc(a.title)}</b><p>${esc(a.takeaway)}</p></span></a>`;
+function newsOffline(){$('#outlook').innerHTML=outlookCard(null);$('#nlist').innerHTML=`<div class="banner">Live articles from Forbes, Harvard Business Review, Inc., CNBC, Entrepreneur and other major publications appear here when the Gradus server is running.</div>`+READS.slice(1).map(r=>`<div class="na"><span class="th">G</span><span><small>Gradus guide · ${esc(r.m)}</small><b>${esc(r.t)}</b><p>${esc(r.d)}</p></span></div>`).join('')}
+async function loadNews(){$('#nlist').innerHTML='<div class="na sk media sk"></div>'.repeat(4);$('#newsUp').innerHTML='<span class="spin"></span>Finding this month\'s best articles…';
+ try{const d=await api('/api/articles',creator());$('#outlook').innerHTML=outlookCard(d.outlook,1);$('#nlist').innerHTML=d.articles.map(art).join('')||'<p class="note">No articles found right now.</p>';$('#newsUp').textContent='Updated '+d.updated}
+ catch(err){$('#newsUp').textContent=err.message;newsOffline()}}
+newsOffline();
+let accStamp='';
+function toC(a){const e=parseFloat(String(a.engagement||'').replace(/[^\d.]/g,''));return{n:a.name,k:a.kind==='business'?'biz':'creator',h:a.handle||'',p:a.platform,ni:a.niche,f:a.followers,e:isFinite(e)?e:NaN,v:NaN,src:a.source_url,ft:a.followers_text,about:a.about}}
+function applyAccounts(d){
+ if(!d.accounts||!d.accounts.length)return false;
+ LIVEDATA=true;C.splice(0,C.length,...d.accounts.map(toC));calcTiers();renderOverview();renderCmp();renderSizes();platSeg();rows();renderHome();renderLadder();matchBrief();preview();
+ $('#ovIntro').textContent='Real creator and business accounts across industries and platforms, found on the web. Follower counts are as reported by each source.';
+ $('#dirIntro').textContent='Real creator and business accounts across industries and platforms. Each follower count links to the page that reported it.';
+ $('#thV').innerHTML='Source';
+ document.querySelectorAll('.samplenote').forEach(x=>x.textContent='Live data, refreshed every '+(d.refresh_hours||6)+' hours.');
+ return true}
+function dirStatus(d){const ago=d.updated_ts?Math.round((Date.now()/1000-d.updated_ts)/60):null;
+ $('#dirStat').innerHTML=d.building?'<span class="spin"></span>Refreshing accounts from the web…':d.updated?`<span class="dot"></span>Live · updated ${ago<60?ago+' min':Math.round(ago/60)+' h'} ago`:(d.error?esc(d.error):'Building the live directory. This takes a few minutes the first time.');
+ const ch=d.changes||[];$('#updN').textContent=ch.length?`(${ch.length})`:'';$('#updL').innerHTML=ch.length?ch.map(c=>`<li><small>${esc(c.at)}</small>${esc(c.text)}</li>`).join(''):'<li>No changes yet. Updates appear after each refresh.</li>'}
+async function pollAccounts(){try{const d=await (await fetch('/api/accounts')).json();dirStatus(d);
+  if(d.updated&&d.updated!==accStamp){const firstLoad=!accStamp;accStamp=d.updated;applyAccounts(d);if(!firstLoad){const n=(d.changes||[]).filter(c=>c.at===d.updated).length;toast(`Directory updated${n?': '+n+' change'+(n>1?'s':''):''}`)}}
+  setTimeout(pollAccounts,d.building||!d.updated?20000:300000)}catch(e){setTimeout(pollAccounts,300000)}}
+$('#dirRef').addEventListener('click',async()=>{try{await api('/api/accounts/refresh',{});toast('Refreshing from the web. This takes a few minutes.');setTimeout(pollAccounts,3000)}catch(e){toast(e.message)}});
+setInterval(()=>{if(LIVE&&CLAUDE)loadNews()},30*60*1000);
+/* ---------- market check ---------- */
+let mkK=P.role==='Creator'?'creator':'business';
+function mkSync(){$('#mkKind').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===mkK));$('#mkNameL').textContent=mkK==='creator'?'Account name or handle':'Business name (or idea)';$('#mkName').placeholder=mkK==='creator'?'e.g. @jordanbuilds':'e.g. Sunrise Bakery'}
+function mkFill(){$('#mkName').value=mkK==='creator'?(P.handle||''):(P.biz||'');$('#mkInd').value=mkK==='creator'?(P.niche||''):(P.btype||P.niche||'');$('#mkCity').value=P.city||'';$('#mkPlat').value=P.plat||'Instagram';$('#mkFol').value=P.fol||'';$('#mkGoal').value=P.goal||'';chipSet($('#mkComms'),COMMS,P.comms||[]);mkSync()}
+$('#mkKind').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mkK=b.dataset.k;mkFill()}});
+mkFill();
+const lnk=u=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(hostOf(u))}</a>`;
+function deals(d){const f=d.funding||[];if(!f.length)return '<p class="note">No funding deals for this field came up in this search. Try a broader industry name.</p>';
+ const cls=k=>/venture|angel|accelerator/i.test(k)?'vc':/private equity|acquisition/i.test(k)?'pe':'';
+ return `${d.funding_takeaway?`<div class="dtake">${esc(d.funding_takeaway)}</div>`:''}<div class="dwrap"><table class="deals"><thead><tr><th>Company or person</th><th>Deal</th><th>Type</th><th>From</th><th>When</th><th>Source</th></tr></thead><tbody>${f.map(x=>`<tr><td><b>${esc(x.name)}</b><small>${esc(x.what_they_do)}</small></td><td class="amt">${esc(x.deal)}</td><td><span class="dk ${cls(x.kind)}">${esc(x.kind)}</span></td><td>${esc(x.investors||'—')}</td><td>${esc(x.date||'—')}</td><td>${lnk(x.source_url)}</td></tr>`).join('')}</tbody></table></div>`}
+function mkRender(d){
+ const comp=d.competitors.map(c=>`<div class="comp"><div class="av">${esc(initials(c.name))}</div><div><b>${esc(c.name)}</b><small>${c.kind==='creator'?'Creator':'Business'} · ${esc(c.what_they_do_well)}</small></div><div class="rc">${esc(c.reach)}${lnk(c.source_url)}</div></div>`).join('')||'<p class="note">No specific competitors were named in today\'s results.</p>';
+ const sup=(d.support||[]).map(x=>{const web=/^https?:/i.test(x.contact)?x.contact:'';return `<article class="sup"><header><div class="av">${esc(initials(x.name))}</div><div><small>${esc(x.type)}</small><b>${esc(x.name)}</b></div></header><p>${esc(x.how_they_help)}</p>${x.contact&&!web?`<div class="ct">${esc(x.contact)}</div>`:''}<div class="acts"><a class="btn sm pri" href="${esc(safeUrl(web||x.source_url))}" target="_blank" rel="noopener">Reach out</a><a class="btn sm" href="${esc(safeUrl(x.source_url))}" target="_blank" rel="noopener">Source</a></div></article>`}).join('');
+ const steps=a=>`<ol class="steps2">${a.map(x=>`<li><div><b>${esc(x.title)}</b><p>${esc(x.detail)}</p></div></li>`).join('')}</ol>`;
+ $('#mkOut').innerHTML=`<div class="mko">
+ <div class="mverd"><span>Market read · ${esc($('#mkInd').value||'your industry')} in ${esc($('#mkCity').value||'your area')}</span><p>${esc(d.verdict)}</p></div>
+ <div class="mgrid"><div class="mbox"><h3>Top competitors near you</h3>${comp}</div>
+  <div class="mbox"><h3>Market signals</h3><ul class="sig">${d.signals.map(x=>`<li>${esc(x.text)}${lnk(x.source_url)}</li>`).join('')||'<li class="note">No clear signals found.</li>'}</ul>
+  ${d.gaps.length?`<h3 style="margin-top:18px">Openings to own</h3><div class="gapl">${d.gaps.map(g=>`<span>${esc(g)}</span>`).join('')}</div>`:''}</div></div>
+ <div class="mgrid"><div class="mbox"><h3>Improve now</h3>${steps(d.improve||[])}</div>
+  <div class="mbox"><h3>How to compete in your market</h3>${steps(d.compete)}</div></div>
+ <div class="mbox"><h3>Your plan to scale</h3><div class="stages">${d.scale.map(x=>`<div class="stage"><small>${esc(x.when)}</small><b>${esc(x.focus)}</b><ul>${x.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><div class="tg">Target: ${esc(x.target)}</div></div>`).join('')}</div></div>
+ <div class="mbox"><h3>Content that fits this market</h3><ul class="sig">${d.content.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="mbox"><h3>Who's getting funded in this field</h3><p class="note" style="margin:-6px 0 14px">Recent grants and investments from venture capital, private equity and grantmakers, found on PitchBook, Crunchbase and deal news.</p>${deals(d)}</div>
+ <div class="mbox"><h3>Who can help you grow in ${esc($('#mkCity').value||'your region')}</h3>${sup?`<div class="sups">${sup}</div>`:'<p class="note">No local support organizations came up in this search. Try the Connect tab for grants, consultants and communities.</p>'}</div>
+ <p class="note">Competitors, market signals, funding deals and support contacts come from the linked pages, found live today. The steps and plan are Claude's advice based on them.</p></div>`}
+$('#mkForm').addEventListener('submit',async e=>{e.preventDefault();
+ if(LIVE&&!CLAUDE){$('#mkOut').innerHTML='<div class="banner" style="margin-top:16px">The market check needs Claude to read the search results and write your plan. Add <code>ANTHROPIC_API_KEY</code> to <code>.env</code> and restart the server.</div>';return}
+ if(!LIVE){$('#mkOut').innerHTML='<div class="banner" style="margin-top:16px">The market check searches the web live, so it needs the Gradus server. Run <code>uv run server.py</code> and open localhost:8000.</div>';return}
+ const b=$('#mkGo');b.disabled=true;$('#mkMsg').innerHTML='<span class="spin"></span>Searching your market and local support. About 40 seconds.';
+ try{const d=await api('/api/market',{kind:mkK,name:$('#mkName').value,description:$('#mkDesc').value,industry:$('#mkInd').value,city:$('#mkCity').value,platform:$('#mkPlat').value,followers:+$('#mkFol').value||0,goal:+$('#mkGoal').value||0,communities:chipVal($('#mkComms'))});mkRender(d);$('#mkMsg').textContent='';$('#mkOut').scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(err){$('#mkMsg').textContent=err.message}finally{b.disabled=false}});
 $('#trRef').addEventListener('click',loadTrends);$('#brRef').addEventListener('click',loadBrands);
 $('#rwBtn').addEventListener('click',async()=>{const b=$('#rwBtn');b.disabled=true;$('#rw').innerHTML='<p class="note" style="margin-top:12px"><span class="spin"></span>Asking Claude…</p>';
  try{const d=await api('/api/hook',{hook:$('#hk').value,niche:P.niche});$('#rw').innerHTML=`<p style="margin-top:14px"><b>Claude: ${d.score}/100.</b> ${esc(d.verdict)}</p><ul class="rwl">${d.rewrites.map(x=>`<li><span>${esc(x)}</span><button class="btn" type="button" data-use="${esc(x)}">Use</button></li>`).join('')}</ul>`}
@@ -850,6 +1040,7 @@ const SAMPLE={
  consultant:[{name:'Small Business Development Center',summary:'Free one-on-one advising on business plans, financing and marketing.',amount:'Free',deadline:'',eligibility:'Any small business',address:'',neighborhood:'Downtown',website:'',phone:'',source_url:''}],
  community:[{name:'Local Business Owners Network',summary:'Monthly mixers, a member directory and a referral program for owners in the city.',amount:'',deadline:'',eligibility:'Owners and founders',address:'',neighborhood:'Midtown',website:'',phone:'',source_url:''}],
  business:[{name:'Corner Roastery',summary:'Coffee shop that hosts local makers for weekend pop-ups.',amount:'',deadline:'',eligibility:'',address:'',neighborhood:'West End',website:'',phone:'',source_url:''}]};
+const SDET=(ill,o)=>({sample:1,ill,...o});
 let ck='grant',cres={},saved=load('gradus.saved',[]),cmap=null,clayer=null,leaflet=null;
 $('#kinds').innerHTML=Object.entries(KINDS).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===ck}">${v[0]}</button>`).join('');
 const ico=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -860,27 +1051,70 @@ function setKind(k){ck=k;$('#kinds').querySelectorAll('button').forEach(b=>b.set
 $('#kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(ck==='business')$('#cCat').dataset.b=$('#cCat').value;setKind(b.dataset.k)}});
 const isSaved=x=>saved.some(s=>s.name===x.name&&s.kind===ck);
 const mapsUrl=x=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([x.name,x.address||x.neighborhood,cres[ck]?.city||P.city].filter(Boolean).join(' '));
+const DET={};const dkey=x=>(x.kind||ck)+'|'+x.name;
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}};
+const STAR="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z'/%3E%3C/svg%3E";
+const stars=(d,big)=>d&&d.rating?`<div class="rate${big?' big':''}"><span class="stars" style="--p:${Math.min(100,parseFloat(d.rating)/5*100)||0}%" aria-label="${esc(d.rating)} out of 5"></span><b>${esc(d.rating)}</b>${d.rating_count?`<span>(${esc(d.rating_count)} reviews)</span>`:''}${d.rating_source?`<a href="${esc(safeUrl(d.rating_source_url))}" target="_blank" rel="noopener">${esc(d.rating_source)}</a>`:''}</div>`:'';
+function media(x,big){const d=DET[dkey(x)]||x.det;
+ if(d&&d.images&&d.images.length)return`<div class="media"><img src="${esc(safeUrl(d.images[0]))}" alt="Photo of ${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer">${d.images.length>1?`<span class="cnt">${d.images.length} photos</span>`:''}</div>`;
+ if(d&&d.ill)return`<div class="media ill">${d.ill}</div>`;
+ if(x.loading)return`<div class="media sk"></div>`;
+ return`<div class="media mono"><span>${esc(initials(x.name))}</span>${ico(KINDS[x.kind||ck][2])}</div>`}
 function lcard(x,i,mode){
- const rows=[['Amount',x.amount],['Deadline',x.deadline],['Who it\'s for',x.eligibility],['Address',x.address],['Area',x.neighborhood],['Phone',x.phone]].filter(r=>r[1]);
- return`<article class="lc" data-i="${i}"><span class="k">${KINDS[x.kind||ck][0].replace(/s$/,'')}${x.city?' · '+esc(x.city):''}</span><h3>${esc(x.name)}</h3><p>${esc(x.summary)}</p>
+ const d=DET[dkey(x)]||x.det,k=x.kind||ck;
+ const rows=[['Amount',x.amount],['Deadline',x.deadline],['Who it\'s for',x.eligibility],['Hours',d&&d.hours],['Address',x.address],['Phone',x.phone]].filter(r=>r[1]);
+ const q=d&&d.quotes&&d.quotes[0];
+ return`<article class="lc rv" data-i="${i}" data-m="${mode||''}">${media(x)}<div class="rb">
+ <div class="rh"><span class="k">${KINDS[k][0].replace(/s$/,'')}${x.neighborhood?' · '+esc(x.neighborhood):''}${x.city?' · '+esc(x.city):''}</span>
+ <h3>${d&&d.favicon?`<img class="fav" src="${esc(safeUrl(d.favicon))}" alt="" referrerpolicy="no-referrer">`:''}${esc(x.name)}</h3>${stars(d)}</div>
+ ${x.loading?`<div class="skl"><i></i><i></i><i style="width:60%"></i></div>`:`<p class="tag">${esc(d&&d.tagline||x.summary)}</p>`}
+ ${q?`<blockquote>“${esc(q.text)}”<cite>${esc(host(q.source_url))}${d.sample?' · sample review':''}</cite></blockquote>`:''}
+ ${d&&d.highlights&&d.highlights.length?`<div class="hl">${d.highlights.map(h=>`<span>${esc(h)}</span>`).join('')}</div>`:''}
  ${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:''}
- <div class="links">${safeUrl(x.website)!=='#'?`<a href="${esc(safeUrl(x.website))}" target="_blank" rel="noopener">Website</a>`:''}${x.source_url?`<a href="${esc(safeUrl(x.source_url))}" target="_blank" rel="noopener">Source</a>`:''}<a href="${esc(mapsUrl(x))}" target="_blank" rel="noopener">Directions</a>
+ <div class="links"><button class="btn ink" type="button" data-pf="${i}">View profile</button>${safeUrl(x.website)!=='#'?`<a href="${esc(safeUrl(x.website))}" target="_blank" rel="noopener">Website</a>`:''}<a href="${esc(mapsUrl(x))}" target="_blank" rel="noopener">Directions</a>
  ${mode==='saved'?`<button class="btn" type="button" data-rm="${i}">Remove</button>`:`<button class="btn" type="button" data-sv="${i}" aria-pressed="${isSaved(x)}">${isSaved(x)?'Saved':'Save'}</button>`}</div>
- ${mode==='saved'?`<div class="track2"><select data-st="${i}" aria-label="Status">${['Saved','Contacted','Applied','Meeting set','Joined','Not a fit'].map(o=>`<option${o===x.status?' selected':''}>${o}</option>`).join('')}</select><textarea data-nt="${i}" placeholder="Notes" aria-label="Notes">${esc(x.notes||'')}</textarea></div>`:''}</article>`}
+ ${mode==='saved'?`<div class="track2"><select data-st="${i}" aria-label="Status">${['Saved','Contacted','Applied','Meeting set','Joined','Not a fit'].map(o=>`<option${o===x.status?' selected':''}>${o}</option>`).join('')}</select><textarea data-nt="${i}" placeholder="Notes" aria-label="Notes">${esc(x.notes||'')}</textarea></div>`:''}</div></article>`}
+function profile(x){const d=DET[dkey(x)]||x.det||{},k=x.kind||ck,imgs=d.images||[];
+ const facts=[['Amount',x.amount],['Deadline',x.deadline],['Who it\'s for',x.eligibility],['Best for',d.best_for],['Hours',d.hours],['Founded',d.founded],['Address',x.address],['Area',x.neighborhood],['Phone',x.phone]].filter(r=>r[1]);
+ $('#pdBody').innerHTML=`<div class="gal">${imgs.length?`<img id="galMain" src="${esc(safeUrl(imgs[0]))}" alt="Photo of ${esc(x.name)}" referrerpolicy="no-referrer">${imgs.length>1?`<div class="thumbs">${imgs.map((u,j)=>`<button type="button" data-g="${esc(safeUrl(u))}" aria-label="Photo ${j+1}"><img src="${esc(safeUrl(u))}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}</div>`:''}`:d.ill?`<div class="ill">${d.ill}</div>`:`<div class="mono big"><span>${esc(initials(x.name))}</span></div>`}</div>
+ <div class="pdh"><span class="k">${KINDS[k][0].replace(/s$/,'')}${x.city?' · '+esc(x.city):''}</span><h2>${esc(x.name)}</h2>${stars(d,1)}${d.tagline?`<p class="tag">${esc(d.tagline)}</p>`:''}</div>
+ <div class="pdg"><div>
+  <h3>About</h3><p>${esc(d.about||x.summary)}</p>
+  ${d.services&&d.services.length?`<h3>Services and programs</h3><ul class="svc">${d.services.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}
+  ${d.quotes&&d.quotes.length?`<h3>What people say</h3>${d.quotes.map(q=>`<blockquote>“${esc(q.text)}”<cite><a href="${esc(safeUrl(q.source_url))}" target="_blank" rel="noopener">${esc(host(q.source_url))}</a>${d.sample?' · sample review':''}</cite></blockquote>`).join('')}`:''}
+  <div class="two">${d.highlights&&d.highlights.length?`<div><h3>Highlights</h3><ul class="ok">${d.highlights.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></div>`:''}${d.considerations&&d.considerations.length?`<div><h3>Good to know</h3><ul class="gk">${d.considerations.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></div>`:''}</div>
+ </div><aside>
+  ${facts.length?`<dl>${facts.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:''}
+  <div class="pda">${safeUrl(x.website)!=='#'?`<a class="btn pri" href="${esc(safeUrl(x.website))}" target="_blank" rel="noopener">Visit website</a>`:''}<a class="btn" href="${esc(mapsUrl(x))}" target="_blank" rel="noopener">Directions</a></div>
+  ${d.sources&&d.sources.length?`<h3>Sources</h3><ul class="srcs">${d.sources.map(v=>`<li><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">${esc(host(v.url))}</a></li>`).join('')}</ul>`:''}
+  ${d.sample?'<p class="note">Sample profile with a made-up business and sample reviews.</p>':'<p class="note">Profile written from the sources listed. Ratings and quotes appear only when a source states them.</p>'}
+ </aside></div>`;
+ const dl=$('#pdlg');if(dl.showModal)dl.showModal();else dl.setAttribute('open','')}
+$('#pdlg').addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g){$('#galMain').src=g.dataset.g;return}if(e.target.id==='pdlg'||e.target.closest('#pdX'))$('#pdlg').close()});
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG')return;const m=t.closest('.media');if(m){m.classList.add('mono');t.remove()}else if(t.closest('.thumbs'))t.closest('button').remove();else t.remove()},true);
+async function enrich(k){const r=cres[k];if(!r||(LIVE&&!CLAUDE))return;const todo=r.items.filter(x=>!DET[dkey(x)]);todo.forEach(x=>x.loading=1);if(ck===k)showList();
+ const work=async x=>{try{DET[dkey(x)]=await api('/api/details',{name:x.name,kind:k,city:r.city,website:x.website,source_url:x.source_url})}catch(e){}x.loading=0;if(ck===k){const i=r.items.indexOf(x),c=document.querySelector(`#clist .lc[data-i="${i}"]`);if(c)c.outerHTML=lcard(x,i)}};
+ const q=[...todo];await Promise.all([0,1,2].map(async()=>{while(q.length)await work(q.shift())}))}
 function showList(){
  const r=cres[ck];
- if(!LIVE){$('#cres').classList.remove('withmap');$('#mapWrap').hidden=true;$('#clist').innerHTML=`<div class="banner">These are sample results with made-up names. Live search needs the Gradus server: run <code>uv run server.py</code> and open localhost:8000.</div>`+SAMPLE[ck].map((x,i)=>lcard(x,i)).join('');return}
+ if(!LIVE){$('#cres').classList.remove('withmap');$('#mapWrap').hidden=true;$('#clist').innerHTML=`<div class="banner">These are sample results with made-up names. Live search needs the Gradus server: run <code>uv run server.py</code> and open localhost:8000.</div>`+SAMPLE[ck].map((x,i)=>lcard({...x,kind:ck,det:sampleDet(x,i)},i)).join('');return}
  if(!r){$('#cres').classList.remove('withmap');$('#mapWrap').hidden=true;$('#clist').innerHTML=`<p class="note">Pick a city and press Search.</p>`;return}
  $('#clist').innerHTML=r.items.length?r.items.map((x,i)=>lcard(x,i)).join(''):'<p class="note">Nothing specific found. Try another city or fewer filters.</p>';
  drawMap(r);
 }
 $('#cForm').addEventListener('submit',e=>{e.preventDefault();runSearch()});
+function sampleDet(x,i){const pick=['bakery','barber','flowers','truck'][(Object.keys(KINDS).indexOf(ck)+i)%4],id='sd'+ck+i;
+ const base={grant:{tagline:'Matching funds for storefront upgrades',about:x.summary,services:['Facade and signage','Equipment purchases','One-on-one application help'],highlights:['Rolling deadline','Free to apply','Coaching included'],considerations:['Receipts required','Funds paid after work is done'],best_for:'Storefront businesses'},
+  consultant:{tagline:'Free advising for local owners',about:x.summary,services:['Business plans','Loan readiness','Marketing reviews','Bookkeeping basics'],highlights:['Free sessions','Bilingual advisors','Evening hours'],considerations:['Book two weeks ahead'],best_for:'First-time owners',hours:'Mon–Fri 9am–6pm'},
+  community:{tagline:'Monthly mixers and referrals',about:x.summary,services:['Monthly mixers','Member directory','Referral program'],highlights:['Friendly to newcomers','Active referral board'],considerations:['Annual dues apply'],best_for:'Owners building a local network'},
+  business:{tagline:'Coffee and weekend maker pop-ups',about:x.summary,services:['Espresso bar','Weekend pop-up space','Catering trays'],highlights:['Hosts local makers','Great for collabs'],considerations:['Pop-up slots book fast'],best_for:'Makers looking for a pop-up spot',hours:'Daily 7am–4pm'}}[ck];
+ return SDET(pick==='truck'?truck(id):shopCard(id,pick),{...base,rating:'4.8',rating_count:'126',rating_source:'example reviews',quotes:[{text:'They walked me through every step and I left with a real plan for my shop.',source_url:'https://example.com'}],sources:[]})}
 async function runSearch(){
  const city=$('#cCity').value.trim()||P.city||'Atlanta, GA',comms=chipVal($('#cComms')),cat=$('#cCat').value.trim();
  if(!LIVE){showList();toast('Sample results only. Start the server for live search.');return}
  const b=$('#cGo');b.disabled=true;$('#cMsg').innerHTML='<span class="spin"></span>Searching the web and reading results. This takes about 20 seconds.';
  try{const d=await api('/api/connect',{kind:ck,city,communities:comms,category:ck==='business'?cat:'',business:P.btype||cat,query:$('#cQ').value});
-  cres[ck]={city,items:d.listings.map(x=>({...x,kind:ck,city})),pts:{}};showList();$('#cMsg').textContent=d.listings.length+' found in '+city+'.';geo(ck)}
+  cres[ck]={city,items:d.listings.map(x=>({...x,kind:ck,city})),pts:{}};showList();$('#cMsg').textContent=d.listings.length+' found in '+city+'. Loading photos and reviews…';geo(ck);enrich(ck).then(()=>{if(cres[ck]&&cres[ck].city===city)$('#cMsg').textContent=d.listings.length+' found in '+city+'.'})}
  catch(err){$('#cMsg').textContent=err.message}finally{b.disabled=false}}
 async function geo(k){const r=cres[k],items=r.items.map((x,i)=>({id:String(i),address:x.address,city:r.city}));if(!items.length)return;
  $('#mapNote').innerHTML='<span class="spin"></span>Placing addresses on the map…';
@@ -895,17 +1129,17 @@ async function drawMap(r){
  Object.entries(r.pts||{}).forEach(([i,p])=>{const x=r.items[+i];const m=L.circleMarker([p.lat,p.lon],{radius:9,color:'#2b1a12',weight:2,fillColor:'#ff7a3d',fillOpacity:1}).addTo(clayer);const el=document.createElement('b');el.textContent=x.name;m.bindPopup(el);m.on('click',()=>{const c=document.querySelector(`#clist .lc[data-i="${i}"]`);document.querySelectorAll('#clist .lc').forEach(z=>z.classList.toggle('on',z===c));c?.scrollIntoView({block:'nearest',behavior:'smooth'})});pts.push([p.lat,p.lon])});
  if(pts.length)cmap.fitBounds(pts,{padding:[30,30],maxZoom:14});else if(r.center)cmap.setView([r.center.lat,r.center.lon],11);else cmap.setView([39.5,-98.35],4);
 }
-$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;const src=LIVE?cres[ck].items:SAMPLE[ck].map(x=>({...x,kind:ck}));const x=src[+b.dataset.sv];
- if(isSaved(x))saved=saved.filter(s=>!(s.name===x.name&&s.kind===ck));else saved.unshift({...x,kind:ck,status:'Saved',notes:'',at:new Date().toLocaleString()});
+$('#clist').addEventListener('click',e=>{const pf=e.target.closest('[data-pf]');if(pf){const i=+pf.dataset.pf;profile(LIVE?cres[ck].items[i]:{...SAMPLE[ck][i],kind:ck,det:sampleDet(SAMPLE[ck][i],i)});return}const b=e.target.closest('[data-sv]');if(!b)return;const src=LIVE?cres[ck].items:SAMPLE[ck].map(x=>({...x,kind:ck}));const x=src[+b.dataset.sv];
+ if(isSaved(x))saved=saved.filter(s=>!(s.name===x.name&&s.kind===ck));else saved.unshift({...x,kind:ck,loading:0,det:DET[dkey(x)]||(LIVE?undefined:sampleDet(x,+b.dataset.sv)),status:'Saved',notes:'',at:new Date().toLocaleString()});
  save('gradus.saved',saved);showList();renderSaved();renderOpps()});
 function renderSaved(){$('#svN').textContent=saved.length?'('+saved.length+')':'';$('#slist').innerHTML=saved.length?saved.map((x,i)=>lcard(x,i,'saved')).join(''):'<p class="note">Save grants, consultants, communities and businesses here to track who you\'ve contacted and what you\'ve applied for.</p>'}
-$('#slist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;saved.splice(+b.dataset.rm,1);save('gradus.saved',saved);renderSaved();renderOpps()});
+$('#slist').addEventListener('click',e=>{const pf=e.target.closest('[data-pf]');if(pf){profile(saved[+pf.dataset.pf]);return}const b=e.target.closest('[data-rm]');if(!b)return;saved.splice(+b.dataset.rm,1);save('gradus.saved',saved);renderSaved();renderOpps()});
 $('#slist').addEventListener('change',e=>{const t=e.target;if(t.dataset.st){saved[+t.dataset.st].status=t.value;save('gradus.saved',saved)}});
 $('#slist').addEventListener('input',e=>{const t=e.target;if(t.dataset.nt){saved[+t.dataset.nt].notes=t.value;save('gradus.saved',saved)}});
 $('#cTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#cTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#c-find').hidden=b.dataset.t!=='find';$('#c-saved').hidden=b.dataset.t!=='saved';if(b.dataset.t==='find'&&cmap)setTimeout(()=>cmap.invalidateSize(),50)});
 function renderConnect(){showList();renderSaved()}
 syncConnect();setKind('grant');renderSaved();
-fetch('/api/status').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.live)return;LIVE=true;CLAUDE=!!d.claude;document.querySelectorAll('.live').forEach(x=>x.hidden=x.classList.contains('claude')&&!CLAUDE);loadTrends();showList()}).catch(()=>{});
+fetch('/api/status').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.live)return;LIVE=true;CLAUDE=!!d.claude;document.querySelectorAll('.live').forEach(x=>x.hidden=x.classList.contains('claude')&&!CLAUDE);loadTrends();if(CLAUDE){loadNews();pollAccounts()}showList()}).catch(()=>{});
 
 /* ---------- routing ---------- */
 const PAGES=['home','connect','ladder','overview','creators','ideas','brands','profile','start'];
