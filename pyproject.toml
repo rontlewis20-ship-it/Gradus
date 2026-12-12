@@ -1,0 +1,15 @@
+[project]
+name = "gradus"
+version = "0.1.0"
+description = "One-stop growth app for small businesses and creators, powered by Claude and Tavily."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.12.0",
+    "tavily-python>=0.7.0",
+    "python-dotenv>=1.2.2",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[tool.uv]
+package = false

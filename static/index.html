@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradus</title>
+<meta name="claude:search" content="Gradus is a one-stop growth app for small businesses and creators, in warm orange and peach colours with illustrated main-street shop scenes on its home page: a Connect page that finds grants, consultants, identity communities such as Black-owned business networks, and local businesses in any city, plus a home page with your next level, a follower ladder, a four-step onboarding, an overview of engagement by follower size, a searchable creator table, an idea studio with hooks, script outlines and a hook checker, a brief form for brands and an editable creator profile. Clean black-and-white layout with a sidebar, grey panels and a yellow accent. Similar to a creator analytics dashboard or influencer marketplace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf4,#1d1410);--ink:light-dark(#2b1a12,#fbeee2);--mute:light-dark(#7a5a48,#c9ac96);
+--plane:light-dark(#fbdfc4,#3d2a1f);--soft:light-dark(#fdf0e3,#2a1c15);--line:light-dark(#f0dac6,#4a352a);
+--acc:#ff7a3d;--accink:#2b1a12;--side:light-dark(#fdf2e6,#170f0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(22px,2.4vw,28px)}
+h3{font-size:18px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+/* shell */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%;background:linear-gradient(to right,var(--side) 236px,var(--line) 236px 237px,transparent 237px)}
+aside{background:var(--side);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none;padding:0 8px}
+.logo svg{flex:none}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:500}
+nav a:hover{background:var(--soft);color:var(--ink)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav svg{flex:none;width:18px;height:18px}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;text-decoration:none;border:1px solid var(--line)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.me b{display:block;font-size:14px;line-height:1.2}.me span{font-size:13px;color:var(--mute)}
+main{padding:clamp(20px,3.5vw,48px) max(4vw,16px) 64px;max-width:1240px;width:100%}
+.page{display:none}.page.on{display:block}
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.head p{color:var(--mute);margin-top:12px;max-width:60ch}
+.note{font-size:13px;color:var(--mute)}
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.btn.pri:hover{border-color:var(--accink)}
+.btn.ink{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:9px;background:none;cursor:pointer;font-weight:500;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px #0002}
+.card{border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2vw,24px);background:var(--bg)}
+/* overview */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;margin-bottom:16px}
+.figs{background:var(--plane);border-radius:18px;padding:clamp(20px,2.5vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.fig small{display:block;font-size:14px;color:var(--mute);margin-bottom:2px}
+.fig b{font-size:clamp(36px,4.4vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.fig em{font-style:normal;font-size:14px;margin-left:8px;color:var(--mute)}
+.chart{padding:clamp(20px,2.5vw,32px);border-radius:18px;border:1px solid var(--line)}
+.chart h2{margin-bottom:6px}
+.chart .note{margin-bottom:24px}
+.tier{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:14px}
+.tier span{font-size:14px;color:var(--mute)}
+.track{height:44px;background:var(--soft);border-radius:10px;overflow:hidden}
+.fill{height:100%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:flex-end;padding:0 12px;font-weight:600;font-size:15px;border-radius:10px;min-width:64px}
+.fill.top{background:var(--acc);color:var(--accink)}
+.lower{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+.lb{list-style:none;margin:16px 0 0;padding:0}
+.lb li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.lb .n{color:var(--mute);font-size:14px}
+.lb b{display:block;line-height:1.25}.lb small{color:var(--mute);font-size:13px}
+.lb .er{font-weight:600}
+.next{background:var(--soft);border:0;display:flex;flex-direction:column;gap:14px}
+.next blockquote{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.01em;font-weight:500}
+/* home */
+.homehero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center}
+.homehero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.02}
+.lede{font-size:18px;color:var(--mute);margin-top:18px;max-width:46ch}
+.climb{background:var(--plane);border-radius:20px;padding:24px;display:flex;flex-direction:column-reverse;gap:8px}
+.rung{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 14px}
+.rung .av{width:36px;height:36px;font-size:13px;background:var(--soft);color:var(--ink)}
+.rung b{display:block;font-size:15px;line-height:1.2}.rung small{font-size:13px;color:var(--mute)}
+.rung.you{background:var(--acc);color:var(--accink)}.rung.you small{color:var(--accink);opacity:.75}.rung.you .av{background:var(--accink);color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cc{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.cc .top{display:flex;gap:10px;align-items:center}
+.cc .av{background:var(--plane);color:var(--ink)}
+.cc b{display:block;line-height:1.2}.cc small{font-size:13px;color:var(--mute)}
+.cc dl{display:grid;grid-template-columns:auto auto;gap:4px 10px;margin:0;font-size:14px}
+.cc dt{color:var(--mute)}.cc dd{margin:0;text-align:right;font-weight:600}
+.cc .gap{font-size:13px;background:var(--soft);border-radius:8px;padding:6px 10px}
+.cc .btn{min-height:40px;margin-top:auto}
+.cc .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.reads{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px}
+.rd{all:unset;box-sizing:border-box;cursor:pointer;display:block;border-radius:16px;padding:20px;border:1px solid var(--line)}
+.rd:hover{border-color:var(--mute)}.rd:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rd b{display:block;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.rd small{font-size:13px;color:var(--mute)}
+.rd p{margin-top:8px;color:var(--mute);font-size:15px}
+.rd.feat{grid-row:span 3;background:var(--ink);color:var(--bg);border:0;padding:28px}
+.rd.feat b{font-size:clamp(24px,2.6vw,32px);line-height:1.1}.rd.feat p,.rd.feat small{color:inherit;opacity:.75}
+.rd .more{display:none;margin-top:12px;font-size:15px;opacity:.9}.rd .more li{margin-bottom:4px}
+.rd[aria-expanded=true] .more{display:block}
+.ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ladder li{display:grid;grid-template-columns:44px minmax(0,1fr) 110px 80px;gap:14px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--soft)}
+.ladder .lv{font-size:13px;color:var(--mute)}
+.ladder .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.ladder .bar i{display:block;height:100%;background:var(--ink)}
+.ladder li.you{background:var(--acc);color:var(--accink)}.ladder li.you .lv{color:var(--accink)}.ladder li.you .bar i{background:var(--accink)}
+.ladder b{display:block;line-height:1.2}.ladder small{font-size:13px;opacity:.7}
+.ladder .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+/* pictures */
+.street{border-radius:24px;overflow:hidden;background:#ffe2bf;line-height:0}
+.street svg,.pic svg{width:100%;height:auto;display:block}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pic{border-radius:20px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column}
+.pic div{padding:16px 18px 20px}
+.pic b{display:block;font-size:20px;line-height:1.15;letter-spacing:-.015em}
+.pic p{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.45}
+.nl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:14px;align-items:start}
+.nl .cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+/* connect */
+.opps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.opp{all:unset;box-sizing:border-box;cursor:pointer;border-radius:16px;padding:20px;background:var(--soft);display:flex;flex-direction:column;gap:6px;min-height:150px}
+.opp:hover{outline:1px solid var(--mute)}.opp:focus-visible{outline:2px solid var(--ink)}
+.opp svg{width:28px;height:28px;margin-bottom:auto}
+.opp b{font-size:18px;letter-spacing:-.01em}.opp small{color:var(--mute);font-size:14px;line-height:1.4}
+.opp:first-child{background:var(--acc);color:var(--accink)}.opp:first-child small{color:var(--accink);opacity:.75}
+.cbar{display:flex;flex-direction:column;gap:16px;margin-bottom:16px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cres{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.cres.withmap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+.mapwrap{position:sticky;top:20px}
+#map{height:min(70vh,560px);border-radius:16px;background:var(--soft);z-index:0}
+.clist{display:flex;flex-direction:column;gap:10px}
+.lc{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.lc.on{border-color:var(--ink)}
+.lc .k{font-size:13px;color:var(--mute)}
+.lc h3{margin:4px 0 6px;font-size:19px}
+.lc p{font-size:15px}
+.lc dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:14px}
+.lc dt{color:var(--mute)}.lc dd{margin:0}
+.lc .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.lc .links a{font-size:14px;font-weight:600;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px;background:var(--soft);text-decoration:none}
+.lc .links .btn{min-height:40px;margin-left:auto}
+.lc .links .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lc .track2{display:grid;grid-template-columns:180px minmax(0,1fr);gap:10px;margin-top:14px}
+.lc .track2 textarea{min-height:44px;height:44px}
+.banner{padding:14px 16px;border-radius:12px;background:var(--soft);font-size:15px}
+.banner code{font-size:14px}
+.srcs{margin:8px 0 0;padding-left:20px;font-size:14px}.srcs a{color:var(--mute)}
+.rwl{list-style:none;padding:0;margin:14px 0 0}.rwl li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #0001}
+.rwl button{min-height:36px;padding:0 12px}
+.tcard{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tcard b{line-height:1.25}.tcard p{font-size:14px;color:var(--mute)}.tcard a{font-size:13px;color:var(--mute);margin-top:auto}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+/* onboarding */
+.ob{max-width:720px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:36px}
+.steps i{height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--ink)}
+.ob h1{margin:6px 0 12px}
+.ob .note.big{font-size:16px;margin-bottom:24px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.opts .chip{border-radius:12px;min-height:52px}
+.obnav{justify-content:space-between;margin-top:36px}
+/* table */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.tools input{max-width:280px}
+.tools select{width:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th button{all:unset;cursor:pointer}
+th button:focus-visible{outline:2px solid var(--ink)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.who{display:flex;gap:12px;align-items:center}
+.who .av{background:var(--plane);color:var(--ink)}
+.who b{display:block;line-height:1.2}.who small{color:var(--mute);font-size:13px}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.erc{display:flex;gap:10px;align-items:center;justify-content:flex-end}
+.mini{width:60px;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--ink)}
+.erc.hi .mini i{background:var(--acc)}
+/* ideas */
+.studio{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:16px;align-items:start}
+.gen{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-bottom:16px}
+.gen select{width:auto}
+.ilist{display:flex;flex-direction:column;gap:8px}
+.it{all:unset;box-sizing:border-box;display:block;cursor:pointer;padding:16px;border-radius:14px;border:1px solid var(--line)}
+.it:hover{border-color:var(--mute)}
+.it[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.it b{display:block;font-weight:600;line-height:1.25}
+.it small{font-size:13px;opacity:.7}
+.it:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.det{border-radius:18px;background:var(--soft);padding:clamp(20px,3vw,36px);position:sticky;top:20px}
+.det .tag{font-size:13px;color:var(--mute)}
+.det h2{margin:6px 0 22px;font-size:clamp(26px,3vw,36px)}
+.reach{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--bg);border-radius:14px;padding:16px 18px;margin-bottom:22px}
+.reach b{font-size:28px;letter-spacing:-.03em;line-height:1}
+.reach small{display:block;font-size:13px;color:var(--mute)}
+.scale{position:relative;height:10px;background:var(--soft);border-radius:5px}
+.scale i{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:5px;outline:1px solid #0002}
+.hook{font-size:clamp(22px,2.4vw,28px);line-height:1.2;letter-spacing:-.015em;font-weight:500;margin:0 0 24px;padding:0}
+.det h3{margin:22px 0 10px;font-size:15px}
+.det ol{margin:0;padding-left:22px}.det ol li{margin-bottom:6px}
+.bd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bd div{background:var(--bg);border-radius:12px;padding:14px}
+.bd b{display:block;font-size:14px;margin-bottom:4px}
+.bd p{font-size:14px;color:var(--mute);line-height:1.45}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.check{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:16px;align-items:start}
+.score{background:var(--plane);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.score b{font-size:clamp(56px,7vw,88px);letter-spacing:-.05em;line-height:1;font-weight:600}
+.score b small{font-size:24px;color:var(--mute);letter-spacing:0}
+.rules{list-style:none;padding:0;margin:20px 0 0}
+.rules li{display:flex;gap:10px;padding:10px 0;border-top:1px solid #0001;font-size:15px}
+.rules li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;border:2px solid var(--mute)}
+.rules li.ok::before{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--plane)}
+.rules li.ok{color:var(--ink)}.rules li:not(.ok){color:var(--mute)}
+/* brands */
+.brand{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.why{background:var(--ink);color:var(--bg);border-radius:18px;padding:clamp(22px,3vw,36px)}
+.why p{opacity:.8;margin-top:14px}
+.cmp{margin-top:26px}
+.cmp div{display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:12px;align-items:center;margin-bottom:12px;font-size:14px}
+.cmp i{display:block;height:28px;border-radius:7px;background:color-mix(in srgb,var(--bg) 35%,transparent)}
+.cmp div:first-child i{background:var(--acc)}
+.cmp b{text-align:right}
+.match{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.done{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft)}
+.done.on{display:block}
+/* profile */
+.prof{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:16px;align-items:start}
+.sec{margin-top:24px}
+.sec>label{margin-bottom:10px}
+.pv{background:var(--plane);border-radius:18px;padding:24px;position:sticky;top:20px}
+.pv .av{width:56px;height:56px;font-size:20px;margin-bottom:14px}
+.pv h3{font-size:22px}
+.pv .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.pv .stats div{background:var(--bg);border-radius:12px;padding:12px}
+.pv .stats b{display:block;font-size:22px;letter-spacing:-.02em}
+.pv .stats small{font-size:13px;color:var(--mute)}
+.saved{font-size:14px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;transition:.2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:1000px){
+ .homehero,.reads,.cres.withmap{grid-template-columns:minmax(0,1fr)}
+ .mapwrap{position:static}#map{height:320px}
+ .opps,.pics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nl{grid-template-columns:minmax(0,1fr)}
+ .rd.feat{grid-row:auto}
+ .hero,.lower,.studio,.brand,.prof,.check{grid-template-columns:minmax(0,1fr)}
+ .det,.pv{position:static}
+}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr);background:none}
+ aside{position:sticky;height:auto;flex-direction:row;align-items:center;gap:12px;padding:10px max(4vw,16px);z-index:5;border-right:0;border-bottom:1px solid var(--line)}
+ nav{flex-direction:row;overflow-x:auto;flex:1;scrollbar-width:none}
+ nav a{flex:none;padding:0 12px}
+ nav a svg{display:none}
+ .logo span,.me{display:none}
+}
+@media(max-width:600px){
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .gen{grid-template-columns:minmax(0,1fr)}
+ .cgrid,.lc .track2{grid-template-columns:minmax(0,1fr)}
+ .pic b{font-size:17px}
+ .gen select{width:100%}
+ .bd{grid-template-columns:minmax(0,1fr)}
+ .ladder li{grid-template-columns:34px minmax(0,1fr) 64px}.ladder .bar{display:none}
+ .tools input{max-width:none}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack .erc{justify-content:flex-start}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside>
+ <a class="logo" href="#home" aria-label="Gradus home">
+  <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><rect x="6" y="16" width="4" height="6" rx="1" fill="var(--bg)"/><rect x="12" y="11" width="4" height="11" rx="1" fill="var(--bg)"/><rect x="18" y="6" width="4" height="16" rx="1" fill="var(--acc)"/></svg>
+  <span>Gradus</span>
+ </a>
+ <nav id="nav">
+  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v10H3z"/></svg>Home</a>
+  <a href="#connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5l2.5 8M15.5 7.5l-2.5 8M9 6h6"/></svg>Connect</a>
+  <a href="#ladder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 2v20M17 2v20M7 7h10M7 12h10M7 17h10"/></svg>Ladder</a>
+  <a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</a>
+  <a href="#creators"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg>Creators</a>
+  <a href="#ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Idea studio</a>
+  <a href="#brands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/></svg>For brands</a>
+  <a href="#profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</a>
+ </nav>
+ <a class="me" href="#profile"><div class="av" id="meAv">G</div><div><b id="meName">Your profile</b><span id="meHandle">Set up</span></div></a>
+</aside>
+
+<main>
+<!-- HOME -->
+<section class="page" id="p-home">
+ <div class="homehero">
+  <div>
+   <h1>Grow your audience. Find your people.</h1>
+   <p class="lede">Gradus helps small businesses and creators grow on social, then connects you with the grants, consultants, communities and businesses that move you forward.</p>
+   <div class="acts"><a class="btn pri" href="#connect">Find opportunities</a><a class="btn" href="#start">Set up your profile</a></div>
+  </div>
+  <div class="street" id="street" role="img" aria-label="Illustration of a sunny main street with a bakery, a barbershop and a flower shop"></div>
+ </div>
+ <div class="head" style="margin-top:44px"><div><h2>Small shops, big starts</h2><p>Every business on your street started with one customer.</p></div></div>
+ <div class="pics" id="pics"></div>
+ <div class="head" style="margin-top:40px"><div><h2 id="oppTitle">Opportunities near you</h2><p>Live search across the web, filtered to your city and your communities.</p></div><a class="btn" href="#connect">Open Connect</a></div>
+ <div class="opps" id="opps"></div>
+ <div class="live" hidden>
+  <div class="head" style="margin-top:40px"><div><h2>This week in your niche</h2><p>News you can turn into a post, found today.</p></div><button class="btn" type="button" id="trRef">Refresh</button></div>
+  <div class="cards" id="trends"><p class="note">Loading…</p></div>
+  <div class="head" style="margin-top:40px"><div><h2>Brands to pitch</h2><p>Brands in your niche that work with small accounts.</p></div><button class="btn" type="button" id="brRef">Find brands</button></div>
+  <div class="cards" id="pitch"><p class="note">Click Find brands to search.</p></div>
+ </div>
+ <div class="head" style="margin-top:40px"><div><h2>Your next level</h2><p>Creators in your niche with a little more reach than you. Study what they do.</p></div><a class="btn" href="#ladder">Full ladder</a></div>
+ <div class="nl"><div class="climb" id="climb"></div><div class="cards" id="nextLvl"></div></div>
+ <div class="head" style="margin-top:40px"><div><h2>Your friends on the climb</h2><p>Creators at your level you can trade feedback and collabs with.</p></div></div>
+ <div class="cards" id="friends"></div>
+ <div class="head" style="margin-top:40px"><div><h2>What the next level is reading</h2></div></div>
+ <div class="reads" id="reads"></div>
+ <p class="note" style="margin-top:16px">Creator figures are sample data.</p>
+</section>
+
+<!-- CONNECT -->
+<section class="page" id="p-connect">
+ <div class="head"><div><h1>Connect</h1><p>Grants, consultants, communities and businesses in any city, found live on the web with their sources.</p></div>
+  <div class="seg" id="cTabs"><button aria-pressed="true" data-t="find">Find</button><button aria-pressed="false" data-t="saved">Saved <span id="svN"></span></button></div></div>
+ <div id="c-find">
+  <form class="cbar card" id="cForm">
+   <div class="seg kinds" id="kinds"></div>
+   <div class="cgrid">
+    <div><label for="cCity">City</label><input id="cCity" list="cities" autocomplete="address-level2"></div>
+    <div id="catBox"><label for="cCat">Type of business</label><input id="cCat" placeholder="e.g. caterers, photographers, coffee shops"></div>
+    <div><label for="cQ">Anything specific? (optional)</label><input id="cQ" placeholder="e.g. equipment funding, pop-up markets"></div>
+   </div>
+   <div><label>Communities</label><div class="chips" id="cComms"></div></div>
+   <div class="acts" style="margin-top:4px"><button class="btn pri" type="submit" id="cGo">Search</button><span class="note" id="cMsg"></span></div>
+  </form>
+  <datalist id="cities"><option>Atlanta, GA</option><option>Houston, TX</option><option>Chicago, IL</option><option>Detroit, MI</option><option>Washington, DC</option><option>Charlotte, NC</option><option>New York, NY</option><option>Los Angeles, CA</option><option>Oakland, CA</option><option>Memphis, TN</option><option>New Orleans, LA</option><option>Baltimore, MD</option><option>Philadelphia, PA</option><option>Dallas, TX</option><option>Miami, FL</option><option>Toronto, ON</option><option>London, UK</option></datalist>
+  <div class="cres" id="cres">
+   <div class="mapwrap" id="mapWrap" hidden><div id="map"></div><p class="note" id="mapNote"></p></div>
+   <div class="clist" id="clist"></div>
+  </div>
+ </div>
+ <div id="c-saved" hidden><div class="clist" id="slist"></div></div>
+</section>
+
+<!-- LADDER -->
+<section class="page" id="p-ladder">
+ <div class="head"><div><h1>Your ladder</h1><p id="ladIntro"></p></div><div class="seg" id="ladScope"><button aria-pressed="true" data-x="niche">My niche</button><button aria-pressed="false" data-x="all">Everyone</button></div></div>
+ <ol class="ladder" id="ladder"></ol>
+ <p class="note" style="margin-top:16px">Sample data.</p>
+</section>
+
+<!-- ONBOARDING -->
+<section class="page" id="p-start">
+ <div class="ob">
+  <div class="steps" id="steps"></div>
+  <div id="obBody"></div>
+  <div class="acts obnav"><button class="btn" id="obBack" type="button">Back</button><button class="btn pri" id="obNext" type="button">Continue</button></div>
+ </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="page" id="p-overview">
+ <div class="head"><div>
+  <h1>Small accounts.<br>Real engagement. Actual data.</h1>
+  <p>Every creator here has between 1,000 and 15,000 followers and is growing. See how they earn attention, what they post, and where your account fits.</p>
+ </div></div>
+ <div class="hero">
+  <div class="figs" id="figs"></div>
+  <div class="chart">
+   <h2>The smaller the account, the higher the engagement</h2>
+   <p class="note">Average engagement rate by follower size</p>
+   <div id="tiers"></div>
+  </div>
+ </div>
+ <div class="lower">
+  <div class="card">
+   <div class="head" style="margin:0"><h2>Top engagement</h2><a class="btn" href="#creators">All creators</a></div>
+   <ol class="lb" id="lb"></ol>
+  </div>
+  <div class="card next">
+   <span class="note">Next idea to film</span>
+   <blockquote id="nextHook"></blockquote>
+   <span id="nextMeta" class="note"></span>
+   <a class="btn pri" href="#ideas" style="align-self:start">Open idea studio</a>
+  </div>
+ </div>
+ <p class="note" style="margin-top:16px">Creator figures are sample data.</p>
+</section>
+
+<!-- CREATORS -->
+<section class="page" id="p-creators">
+ <div class="head"><div><h1>Creators</h1><p>Followers, engagement and average views for every creator in the network.</p></div></div>
+ <div class="tools">
+  <input id="q" type="search" placeholder="Search name, handle or niche" aria-label="Search creators">
+  <div class="seg" id="plat"></div>
+  <select id="niche" aria-label="Niche"></select>
+  <span class="note" id="count"></span>
+ </div>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Creator</th><th>Platform</th><th>Niche</th><th class="num"><button data-s="f">Followers</button></th><th class="num"><button data-s="e">Engagement ↓</button></th><th class="num"><button data-s="v">Avg views</button></th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table></div>
+ <p class="note" style="margin-top:16px">Sample data. Click a column heading to sort.</p>
+</section>
+
+<!-- IDEAS -->
+<section class="page" id="p-ideas">
+ <div class="head">
+  <div><h1>Idea studio</h1><p>Hooks, scripts and reach estimates sized for your account.</p></div>
+  <div class="seg" id="ideaTabs"><button aria-pressed="true" data-t="list">Ideas</button><button aria-pressed="false" data-t="check">Hook check</button></div>
+ </div>
+ <div id="t-list">
+  <form class="gen" id="gen">
+   <input id="topic" placeholder="Topic, e.g. meal prep, Notion, budgeting" aria-label="Topic">
+   <select id="fmt" aria-label="Format"><option>Tutorial</option><option>Comparison</option><option>Day in the life</option><option>Myth vs fact</option><option>Hack</option></select>
+   <button class="btn pri" type="submit">Generate idea</button>
+  </form>
+  <div class="studio">
+   <div class="ilist" id="ilist"></div>
+   <article class="det" id="det"></article>
+  </div>
+ </div>
+ <div id="t-check" hidden>
+  <div class="check">
+   <div class="card">
+    <label for="hk">Paste the first line of your video</label>
+    <textarea id="hk">This is exactly how I use AI to save 2 hours daily</textarea>
+    <p class="note" style="margin-top:10px">Scored as you type, against the patterns that hold attention in the first two seconds.</p>
+   </div>
+   <div class="score">
+    <b id="sc">0<small>/100</small></b>
+    <p id="scv" style="margin-top:8px;font-weight:600"></p>
+    <ul class="rules" id="rl"></ul>
+    <div class="live" hidden><button class="btn ink" type="button" id="rwBtn" style="margin-top:18px">Get rewrites from Claude</button><div id="rw"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- BRANDS -->
+<section class="page" id="p-brands">
+ <div class="head"><div><h1>Work with small creators</h1><p>Tell us about your campaign and we'll match you with creators whose audiences actually listen.</p></div></div>
+ <div class="brand">
+  <div class="why">
+   <h2>Why smaller creators convert better</h2>
+   <p>Creators under 5,000 followers keep a closer relationship with their audience. Comments get replies, recommendations feel personal, and attention goes further per dollar.</p>
+   <div class="cmp" id="cmp"></div>
+   <p class="note" style="color:inherit;opacity:.6">Average engagement in this network, sample data.</p>
+  </div>
+  <form class="card" id="brief">
+   <h2 style="margin-bottom:20px">Send a brief</h2>
+   <div class="grid2">
+    <div><label for="bName">Brand name</label><input id="bName" required placeholder="Northwind Coffee"></div>
+    <div><label for="bMail">Contact email</label><input id="bMail" type="email" required placeholder="you@brand.com"></div>
+    <div><label for="bNiche">Creator niche</label><select id="bNiche"></select></div>
+    <div><label for="bBudget">Budget</label><select id="bBudget"><option>Under $500</option><option selected>$500 – $2,000</option><option>$2,000 – $5,000</option><option>$5,000+</option></select></div>
+    <div class="full"><label>Creator size</label><div class="chips" id="bSize"></div></div>
+    <div class="full"><label for="bGoal">Campaign goal</label><textarea id="bGoal" placeholder="What should people do after watching?"></textarea></div>
+   </div>
+   <div class="match" id="match"></div>
+   <div class="acts"><button class="btn pri" type="submit">Send brief</button></div>
+   <div class="done" id="done"></div>
+  </form>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="p-profile">
+ <div class="head"><div><h1>Your profile</h1><p>This is what brands see, and what the idea studio uses to size its suggestions.</p></div><span class="saved" id="savedAt"></span></div>
+ <div class="prof">
+  <form class="card" id="pf">
+   <div class="grid2">
+    <div><label for="pName">Name</label><input id="pName" autocomplete="name"></div>
+    <div><label for="pHandle">Handle</label><input id="pHandle" placeholder="@yourhandle"></div>
+    <div><label for="pPlat">Main platform</label><select id="pPlat"><option>Instagram</option><option>TikTok</option><option>YouTube</option></select></div>
+    <div><label for="pFol">Followers</label><input id="pFol" type="number" min="0" inputmode="numeric"></div>
+    <div><label for="pEr">Engagement rate (%)</label><input id="pEr" type="number" step="0.1" min="0" inputmode="decimal"></div>
+    <div><label for="pNiche">Niche</label><select id="pNiche"></select></div>
+   </div>
+   <h3 class="sec">Your business</h3>
+   <div class="grid2" style="margin-top:12px">
+    <div><label for="pBiz">Business name</label><input id="pBiz" autocomplete="organization"></div>
+    <div><label for="pType">What you do</label><input id="pType" placeholder="e.g. bakery, hair salon, content studio"></div>
+    <div class="full"><label for="pCity">City</label><input id="pCity" list="cities" autocomplete="address-level2"></div>
+   </div>
+   <div class="sec"><label>Communities you belong to</label><div class="chips" id="pComms"></div><p class="note" style="margin-top:8px">Optional. Used to find grants, networks and businesses for your communities.</p></div>
+   <div class="sec"><label>Content types</label><div class="chips" id="pTypes"></div></div>
+   <div class="sec"><label>Open to</label><div class="chips" id="pOpen"></div></div>
+   <div class="sec"><label for="pBio">Short bio</label><textarea id="pBio" placeholder="What you make and who it's for"></textarea></div>
+   <div class="acts"><button class="btn pri" type="submit">Save changes</button></div>
+  </form>
+  <div class="pv" id="pv"></div>
+ </div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* ---------- illustrations ---------- */
+const F='font-family="Hanken Grotesk,system-ui,sans-serif"';
+const defs=id=>`<defs><linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc58f"/><stop offset="1" stop-color="#fff0de"/></linearGradient><linearGradient id="gl${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7ad"/><stop offset="1" stop-color="#ffb067"/></linearGradient></defs>`;
+const awning=(a,b)=>{let o='';for(let i=0;i<8;i++){const c=i%2?b:a,x=-4+i*26;o+=`<rect x="${x}" y="76" width="26" height="20" fill="${c}"/><circle cx="${x+13}" cy="96" r="13" fill="${c}"/>`}return`<rect x="-4" y="96" width="208" height="14" fill="#000" opacity=".08"/>${o}<rect x="-4" y="76" width="208" height="5" fill="#000" opacity=".12"/>`};
+const WIN={
+ bread:`<rect x="17" y="140" width="98" height="4" fill="#b5653a"/>${[30,52,74,96].map((x,i)=>`<ellipse cx="${x}" cy="${133-(i%2)*2}" rx="10" ry="6.5" fill="${i%2?'#c9773b':'#e0954a'}"/><path d="M${x-5} ${130-(i%2)*2}l3 4M${x} ${129-(i%2)*2}l3 4M${x+5} ${130-(i%2)*2}l3 4" stroke="#ffd9a0" stroke-width="1.5"/>`).join('')}<circle cx="40" cy="155" r="7" fill="#f2b134"/><circle cx="58" cy="156" r="6" fill="#e8644f"/><circle cx="92" cy="155" r="7" fill="#f2b134"/>`,
+ barber:`<rect x="24" y="116" width="34" height="30" rx="15" fill="#fff4e4" opacity=".75"/><rect x="74" y="116" width="34" height="30" rx="15" fill="#fff4e4" opacity=".75"/><path d="M30 162v-12h22v12M80 162v-12h22v12" stroke="#7a3b2a" stroke-width="5" fill="none"/>`,
+ flowers:[24,46,68,90].map((x,i)=>`<path d="M${x+4} 150l2-16M${x+10} 150l0-20M${x+16} 150l-2-15" stroke="#4f8a3c" stroke-width="2"/><circle cx="${x+6}" cy="133" r="5" fill="${['#e8644f','#f2b134','#ff8fa3','#ff7a3d'][i]}"/><circle cx="${x+10}" cy="128" r="5.5" fill="${['#ff8fa3','#e8644f','#f2b134','#e8644f'][i]}"/><circle cx="${x+14}" cy="134" r="4.5" fill="${['#f2b134','#ff7a3d','#e8644f','#f2b134'][i]}"/><path d="M${x} 148h20l-3 14h-14z" fill="#b5653a"/>`).join(''),
+};
+const shop=o=>`<g transform="translate(${o.x},${o.y}) scale(${o.s})">
+<rect x="0" y="30" width="200" height="150" fill="${o.wall}"/><rect x="172" y="30" width="28" height="150" fill="#000" opacity=".09"/>
+<rect x="-6" y="18" width="212" height="16" rx="2" fill="${o.trim}"/><rect x="-6" y="18" width="212" height="3" fill="#fff" opacity=".35"/>
+<rect x="36" y="42" width="128" height="26" rx="5" fill="${o.sign}"/><text x="100" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="${o.ink}" ${F}>${o.name}</text>
+${awning(o.a1,o.a2)}
+<rect x="12" y="110" width="108" height="58" rx="3" fill="${o.trim}"/><rect x="17" y="115" width="98" height="48" fill="url(#gl${o.id})"/>${(WIN[o.win]||'').replace(/y="1(1|2|3|4|5|6)(\d)"/g,(m)=>m)}
+<rect x="132" y="110" width="50" height="70" rx="3" fill="${o.trim}"/><rect x="138" y="117" width="38" height="30" rx="2" fill="url(#gl${o.id})"/>
+<rect x="141" y="124" width="32" height="12" rx="2" fill="#fff"/><text x="157" y="133" font-size="8" text-anchor="middle" font-weight="700" fill="${o.trim}" ${F}>OPEN</text><circle cx="172" cy="158" r="2.5" fill="#f6d28b"/>
+${o.win==='barber'?`<rect x="122" y="112" width="8" height="40" rx="4" fill="#fff"/>${[0,1,2,3].map(i=>`<path d="M122 ${118+i*9}l8 -6v4l-8 6z" fill="#e8644f"/>`).join('')}<circle cx="126" cy="111" r="4" fill="#f2b134"/>`:''}
+</g>`;
+const plant=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cx="0" cy="-26" r="13" fill="#5f9b45"/><circle cx="-9" cy="-17" r="10" fill="#4f8a3c"/><circle cx="9" cy="-18" r="10" fill="#6aa84f"/><path d="M-11 -10h22l-3 12h-16z" fill="#c8553d"/><path d="M-11 -10h22v3h-22z" fill="#e07a52"/></g>`;
+const SHOPS={
+ bakery:{name:'Fresh Bread',wall:'#f7c59f',trim:'#8a3f26',sign:'#fff4e4',ink:'#8a3f26',a1:'#e8644f',a2:'#fff4e4',win:'bread'},
+ barber:{name:'Corner Cuts',wall:'#f4a582',trim:'#3d2a5c',sign:'#3d2a5c',ink:'#ffe7ad',a1:'#3d2a5c',a2:'#f2b134',win:'barber'},
+ flowers:{name:'Bloom & Co',wall:'#ffd6a5',trim:'#2f6b4f',sign:'#2f6b4f',ink:'#fff4e4',a1:'#ff8fa3',a2:'#fff4e4',win:'flowers'},
+};
+function scene(id,w,h,body){return`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${defs(id)}<rect width="${w}" height="${h}" fill="url(#sky${id})"/>${body}</svg>`}
+const backdrop=(w,g)=>`<circle cx="${w*.78}" cy="${g*.34}" r="${g*.2}" fill="#ffb45c" opacity=".35"/><circle cx="${w*.78}" cy="${g*.34}" r="${g*.12}" fill="#ffd27a"/>
+<path d="M0 ${g*.62}h${w*.12}v-${g*.18}h${w*.1}v${g*.1}h${w*.14}v-${g*.26}h${w*.09}v${g*.16}h${w*.15}v-${g*.12}h${w*.12}v-${g*.08}h${w*.08}v${g*.22}h${w*.2}V${g}H0z" fill="#f6c39b" opacity=".55"/>`;
+const ground=(w,g,h)=>`<rect y="${g}" width="${w}" height="${h-g}" fill="#e7b98f"/><rect y="${g}" width="${w}" height="5" fill="#cf9a70"/><rect y="${g+18}" width="${w}" height="${h-g-18}" fill="#b98a66"/>`;
+function street(){const W=660,G=360,H=400;
+ const lights=`<path d="M0 46Q165 106 330 50T660 52" stroke="#7a4a32" stroke-width="2" fill="none"/>${Array.from({length:15},(_,i)=>{const t=i/14,x=t*660,y=t<.5?46+60*Math.sin(t*2*Math.PI)*.95:50+50*Math.sin((t-.5)*2*Math.PI);return`<circle cx="${x.toFixed(0)}" cy="${(y+6).toFixed(0)}" r="5" fill="${['#ffd27a','#ff8f5a','#fff0c0'][i%3]}"/>`}).join('')}`;
+ return scene('h',W,H,backdrop(W,G)+lights+ground(W,G,H)+`<ellipse cx="330" cy="${G+6}" rx="320" ry="7" fill="#000" opacity=".07"/>`+
+  shop({...SHOPS.bakery,id:'h',x:10,y:G-180*1.02,s:1.02})+shop({...SHOPS.barber,id:'h',x:226,y:G-180*1.02,s:1.02})+shop({...SHOPS.flowers,id:'h',x:442,y:G-180*1.02,s:1.02})+
+  plant(218,G+2,.9)+plant(434,G+2,.9)+plant(650,G+2,.8))}
+function shopCard(id,k){const W=320,H=220,G=204;return scene(id,W,H,backdrop(W,G)+ground(W,G,H)+shop({...SHOPS[k],id,x:62,y:G-180*.95,s:.95})+plant(40,G+2,.9)+plant(282,G+2,.8))}
+function truck(id){const W=320,H=220,G=204;return scene(id,W,H,backdrop(W,G)+ground(W,G,H)+`<ellipse cx="160" cy="${G+4}" rx="120" ry="6" fill="#000" opacity=".1"/>
+<rect x="56" y="92" width="200" height="98" rx="14" fill="#e8644f"/><rect x="236" y="92" width="20" height="98" rx="10" fill="#000" opacity=".1"/><path d="M256 120h28q12 0 14 14l4 30v26h-46z" fill="#c8553d"/><path d="M262 126h20q8 0 10 10l2 14h-32z" fill="url(#gl${id})"/>
+<rect x="72" y="108" width="140" height="48" rx="6" fill="#5a2a1c"/><rect x="78" y="114" width="128" height="36" fill="url(#gl${id})"/>${[0,1,2,3,4,5].map(i=>`<rect x="${66+i*26}" y="98" width="26" height="12" fill="${i%2?'#fff4e4':'#f2b134'}"/>`).join('')}
+<rect x="96" y="128" width="12" height="16" rx="2" fill="#fff"/><rect x="114" y="124" width="12" height="20" rx="2" fill="#fff"/><circle cx="150" cy="136" r="8" fill="#e0954a"/>
+<text x="140" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#fff4e4" ${F}>Taco Joy</text><circle cx="100" cy="192" r="15" fill="#2b1a12"/><circle cx="100" cy="192" r="6" fill="#c9ac96"/><circle cx="262" cy="192" r="15" fill="#2b1a12"/><circle cx="262" cy="192" r="6" fill="#c9ac96"/>
+<rect x="26" y="136" width="26" height="58" rx="3" fill="#3d2a1f"/><rect x="30" y="142" width="18" height="2" fill="#fff4e4"/><rect x="30" y="150" width="14" height="2" fill="#fff4e4"/><rect x="30" y="158" width="16" height="2" fill="#fff4e4"/><path d="M30 194l-6 10M48 194l6 10" stroke="#3d2a1f" stroke-width="3"/>`)}
+const PICS=[['b','bakery','Start where you are.','Every regular was once a first-time customer.'],['c','barber','Your block is your first audience.','Show up for your neighbors and they show up for you.'],['f','flowers','Small and steady grows.','One post, one partner, one grant at a time.'],['t','truck','Take it to the people.','Go where your customers already are.']];
+$('#street').innerHTML=street();
+$('#pics').innerHTML=PICS.map(([id,k,t,d])=>`<figure class="pic" style="margin:0">${k==='truck'?truck(id):shopCard(id,k)}<div><b>${t}</b><p>${d}</p></div></figure>`).join('');
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+const initials=n=>(n||'G').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+/* ---------- sample creators (seeded) ---------- */
+const NICHES=['AI & tech','Fitness','Food','Personal finance','Beauty','Travel','Gaming','Education'];
+const PLATS=['Instagram','TikTok','YouTube'];
+const NAMES=['Ava Reyes','Theo Marsh','Mira Osei','Jules Park','Noah Lindqvist','Priya Nair','Leo Castillo','Sana Haddad','Owen Brooks','Ines Duarte','Kai Tanaka','Ruby Flynn','Malik Grant','Elena Voss','Sam Ortiz','Hana Kim','Felix Moreau','Zoe Adler','Ravi Menon','Lena Fischer','Diego Ruiz','Maya Cohen','Arlo Bennett','Nia Okafor','Hugo Laurent','Ivy Chen','Tomas Silva','Freya Holm','Omar Aziz','Clara Novak','Ezra Wolfe','Lucia Romano','Ben Achebe','Tess Morgan','Yuki Sato','Max Keller','Amara Diallo','Cole Rivera'];
+let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const C=NAMES.map((n,i)=>{
+ const f=Math.round((1100+rnd()**1.8*13400)/10)*10;
+ const e=Math.max(2.1,Math.min(11.8,10.2-f/1900+(rnd()-.5)*2.6));
+ const p=PLATS[Math.floor(rnd()*3)];
+ const v=f*(p==='TikTok'?.62:p==='YouTube'?.34:.41)*(e/6);
+ return{n,h:'@'+n.toLowerCase().replace(/\s+/,'.').replace(/[^a-z.]/g,''),p,ni:NICHES[i%NICHES.length],f,e:Math.round(e*10)/10,v:Math.round(v/10)*10};
+});
+const avg=a=>a.reduce((s,x)=>s+x,0)/(a.length||1);
+const TIERS=[['1k – 2.5k',0,2500],['2.5k – 5k',2500,5000],['5k – 10k',5000,10000],['10k – 15k',10000,1e9]];
+const tierAvg=TIERS.map(([l,a,b])=>({l,e:avg(C.filter(c=>c.f>=a&&c.f<b).map(c=>c.e)),n:C.filter(c=>c.f>=a&&c.f<b).length}));
+
+/* ---------- overview ---------- */
+const reach=C.reduce((s,c)=>s+c.f,0), er=avg(C.map(c=>c.e));
+$('#figs').innerHTML=[['Creators in the network',C.length,'growing accounts'],['Combined reach',fmt(reach),'followers'],['Average engagement',er.toFixed(1)+'%','vs about 1–3% for large accounts']].map(([l,v,s])=>`<div class="fig"><small>${l}</small><b>${v}</b><em>${s}</em></div>`).join('');
+const maxE=Math.max(...tierAvg.map(t=>t.e));
+$('#tiers').innerHTML=tierAvg.map((t,i)=>`<div class="tier"><span>${t.l}</span><div class="track"><div class="fill${i===0?' top':''}" style="width:${t.e/maxE*100}%">${t.e.toFixed(1)}%</div></div></div>`).join('')+`<p class="note">Followers · ${tierAvg.map(t=>t.n).join(' / ')} creators per group</p>`;
+$('#lb').innerHTML=[...C].sort((a,b)=>b.e-a.e).slice(0,5).map((c,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(c.n)}</b><small>${esc(c.ni)} · ${c.p} · ${fmt(c.f)} followers</small></div><span class="er">${c.e.toFixed(1)}%</span></li>`).join('');
+
+/* ---------- creators table ---------- */
+let pf='All',sk='e',sd=-1;
+$('#plat').innerHTML=['All',...PLATS].map(p=>`<button type="button" aria-pressed="${p==='All'}" data-p="${p}">${p}</button>`).join('');
+$('#niche').innerHTML='<option value="">All niches</option>'+NICHES.map(n=>`<option>${n}</option>`).join('');
+function rows(){
+ const q=$('#q').value.trim().toLowerCase(),ni=$('#niche').value;
+ const list=C.filter(c=>(pf==='All'||c.p===pf)&&(!ni||c.ni===ni)&&(!q||(c.n+c.h+c.ni).toLowerCase().includes(q))).sort((a,b)=>(a[sk]-b[sk])*sd);
+ $('#rows').innerHTML=list.map(c=>`<tr><td><div class="who"><div class="av">${initials(c.n)}</div><div><b>${esc(c.n)}</b><small>${esc(c.h)}</small></div></div></td><td>${c.p}</td><td><span class="pill">${esc(c.ni)}</span></td><td class="num">${fmt(c.f)}</td><td class="num"><div class="erc${c.e>=8?' hi':''}"><span class="mini"><i style="width:${c.e/12*100}%"></i></span>${c.e.toFixed(1)}%</div></td><td class="num">${fmt(c.v)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">No creators match those filters.</td></tr>';
+ $('#count').textContent=list.length+' of '+C.length;
+ document.querySelectorAll('th button').forEach(b=>{b.textContent=b.textContent.replace(/ [↑↓]$/,'')+(b.dataset.s===sk?(sd<0?' ↓':' ↑'):'')});
+}
+$('#q').addEventListener('input',rows);$('#niche').addEventListener('change',rows);
+$('#plat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pf=b.dataset.p;$('#plat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rows()});
+document.querySelectorAll('th button').forEach(b=>b.addEventListener('click',()=>{if(sk===b.dataset.s)sd=-sd;else{sk=b.dataset.s;sd=-1}rows()}));
+
+/* ---------- profile ---------- */
+const TYPES=['Reels','Carousels','Stories','Shorts','Long-form','Lives','Static posts'];
+const OPEN=['Paid partnerships','Gifted products','UGC','Affiliate','Collabs'];
+const COMMS=['Black-owned','Latino-owned','Women-owned','LGBTQ+-owned','Veteran-owned','Asian American-owned','Indigenous-owned','Immigrant-owned','Disability-owned'];
+const DEF={biz:'Jordan Lee Studio',btype:'Content studio',city:'Atlanta, GA',comms:['Black-owned'],name:'Jordan Lee',handle:'@jordanbuilds',plat:'Instagram',fol:2400,er:6.8,niche:'AI & tech',types:['Reels','Carousels'],open:['Paid partnerships','UGC'],bio:'Practical AI workflows for busy people. Short tutorials, honest tool comparisons.'};
+let P={...DEF,...load('gradus.profile',{})};
+const chipSet=(el,all,sel)=>{el.innerHTML=all.map(t=>`<button type="button" class="chip" aria-pressed="${sel.includes(t)}">${t}</button>`).join('')};
+const chipVal=el=>[...el.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);
+document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;if(c.closest('#obBody'))return;const g=c.parentElement;if(g.id==='bSize'){g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c))}else c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');if(g.id==='bSize')matchBrief();if(g.closest('#pf'))preview()});
+$('#pNiche').innerHTML=NICHES.map(n=>`<option>${n}</option>`).join('');
+$('#bNiche').innerHTML=NICHES.map(n=>`<option>${n}</option>`).join('');
+function fillProfile(){$('#pName').value=P.name;$('#pHandle').value=P.handle;$('#pPlat').value=P.plat;$('#pFol').value=P.fol;$('#pEr').value=P.er;$('#pNiche').value=P.niche;$('#pBio').value=P.bio;$('#pBiz').value=P.biz||'';$('#pType').value=P.btype||'';$('#pCity').value=P.city||'';chipSet($('#pComms'),COMMS,P.comms||[]);chipSet($('#pTypes'),TYPES,P.types);chipSet($('#pOpen'),OPEN,P.open)}
+function readProfile(){return{name:$('#pName').value.trim(),handle:$('#pHandle').value.trim(),plat:$('#pPlat').value,fol:+$('#pFol').value||0,er:+$('#pEr').value||0,niche:$('#pNiche').value,types:chipVal($('#pTypes')),open:chipVal($('#pOpen')),bio:$('#pBio').value.trim(),biz:$('#pBiz').value.trim(),btype:$('#pType').value.trim(),city:$('#pCity').value.trim(),comms:chipVal($('#pComms'))}}
+function preview(){
+ const d=readProfile(),t=TIERS.findIndex(([,a,b])=>d.fol>=a&&d.fol<b),ta=tierAvg[Math.max(0,t)];
+ const diff=d.er-ta.e;
+ $('#pv').innerHTML=`<span class="note">How brands see you</span><div class="av" style="margin-top:12px">${esc(initials(d.name))}</div><h3>${esc(d.name||'Your name')}</h3><p class="note">${esc(d.handle)} · ${esc(d.plat)} · ${esc(d.niche)}</p><p style="margin-top:12px;font-size:15px">${esc(d.bio)}</p>
+ <div class="stats"><div><b>${fmt(d.fol)}</b><small>Followers</small></div><div><b>${d.er.toFixed(1)}%</b><small>Engagement</small></div></div>
+ <p style="margin-top:16px;font-size:15px">${diff>=0?'<b>'+diff.toFixed(1)+' points above</b>':'<b>'+Math.abs(diff).toFixed(1)+' points below</b>'} the ${esc(ta.l)} average of ${ta.e.toFixed(1)}%.</p>
+ <div class="chips" style="margin-top:14px">${d.types.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`;
+}
+function head(){$('#meAv').textContent=initials(P.name);$('#meName').textContent=P.name||'Your profile';$('#meHandle').textContent=P.handle||'Set up'}
+$('#pf').addEventListener('input',preview);
+$('#pf').addEventListener('submit',e=>{e.preventDefault();P={...P,...readProfile()};P.at=new Date().toLocaleString();save('gradus.profile',P);head();savedAt();renderIdeas();renderHome();syncConnect();toast('Profile saved')});
+const savedAt=()=>{$('#savedAt').textContent=P.at?'Last saved '+P.at:''};
+fillProfile();preview();head();savedAt();
+
+/* ---------- ideas ---------- */
+const SEED=[
+ {id:'s1',t:'My AI daily workflow',tag:'Day in the life · AI & tech',lo:20,hi:50,hook:'This is exactly how I use AI to save 2 hours daily.',out:['Show the morning before: inbox, notes, to-dos piling up','Walk through the three tools you use, one screen each','End on the time saved, with a timer on screen'],why:'Time-saving claims with proof on screen get saved and shared. Specific numbers make the promise believable.',bd:['Opens on a concrete payoff (2 hours) the viewer wants.','Before and after gives the video a beginning, middle and end.','Upbeat lo-fi, cut on the beat when each tool appears.']},
+ {id:'s2',t:'Automating your inbox',tag:'Tutorial · AI & tech',lo:100,hi:300,hook:"If you spend over an hour on email, you're doing it wrong.",out:['Call out the pain: a full inbox on screen','Set up two filters and one AI reply template live','Show the inbox at zero and the time it took'],why:'A mild challenge to the viewer stops the scroll. Everyone has email, so the audience is wide.',bd:['Direct "you" plus a challenge creates tension in one line.','Problem, fix, result: easy to follow without sound.','Trending audio at low volume under your voice.']},
+ {id:'s3',t:'AI tool comparison: Claude vs ChatGPT',tag:'Comparison · AI & tech',lo:30,hi:80,hook:'I gave Claude and ChatGPT the same prompt. Here is the winner.',out:['Show the exact prompt on screen','Split screen the two answers side by side','Score them on three points and name a winner'],why:'Comparisons invite comments from people who disagree, and comments push reach.',bd:['A promised verdict keeps people to the end.','The side-by-side is the story; let it play.','Neutral beat; let the text carry the drama.']},
+ {id:'s4',t:'The ChatGPT folder hack',tag:'Hack · AI & tech',lo:20,hi:60,hook:'Stop scrolling through old ChatGPT chats. Do this instead.',out:['Show the messy chat history','Create folders by project in under 20 seconds','Find an old answer in two clicks'],why:'Hacks with an instant visible result get saved for later, and saves are a strong signal.',bd:['"Stop" plus a familiar annoyance is a proven opener.','One problem, one fix, no detours.','Quick, clicky audio that matches the screen taps.']}
+];
+const TPL={
+ 'Tutorial':{h:['If {t} feels hard, you are skipping one step.','Here is how I do {t} in under 10 minutes.'],o:['Show the common mistake with {t}','Teach the one step that fixes it, live on screen','Show the finished result and how long it took'],w:'Tutorials with a visible end result get saved, and saves tell the algorithm to show it to more people.'},
+ 'Comparison':{h:['I tried the two most popular ways to do {t}. One is not worth it.','{t}: the cheap way vs the expensive way.'],o:['Introduce both options in one line each','Test them side by side on the same task','Give a clear winner and who it suits'],w:'People comment to agree or disagree with your verdict, and comments push reach.'},
+ 'Day in the life':{h:['A real day of {t}, no filter.','What {t} actually looks like on a Tuesday.'],o:['Open on the hardest moment of the day','Three quick scenes, each with one useful tip','Close on how the day ended and one takeaway'],w:'Honest behind-the-scenes builds trust with a small audience faster than polished content.'},
+ 'Myth vs fact':{h:['Everything you were told about {t} is half true.','3 {t} myths I believed for years.'],o:['State the myth as most people say it','Show the evidence that breaks it','Give the better rule to follow instead'],w:'Correcting a common belief creates curiosity and gets shared to friends who believe the myth.'},
+ 'Hack':{h:['Stop doing {t} the slow way. Do this instead.','The {t} trick nobody showed me.'],o:['Show the slow way most people use','Show the hack in under 20 seconds','Show the time or money saved'],w:'Hacks with an instant visible result get saved for later, and saves are a strong signal.'}
+};
+let mine=load('gradus.ideas',[]),cur=load('gradus.cur','s1');
+const allIdeas=()=>[...mine,...SEED];
+function sizeReach(){const f=P.fol||2000,e=(P.er||5)/100;return[Math.max(10,Math.round(f*e*1.2/10)*10),Math.max(30,Math.round(f*e*3.5/10)*10)]}
+function renderIdeas(){
+ const L=allIdeas();if(!L.find(i=>i.id===cur))cur=L[0].id;
+ $('#ilist').innerHTML=L.map(i=>`<button class="it" data-id="${esc(i.id)}" aria-current="${i.id===cur}"><b>${esc(i.t)}</b><small>${esc(i.tag)} · ${i.lo}–${i.hi} views</small></button>`).join('');
+ const i=L.find(x=>x.id===cur),max=Math.max(i.hi*1.6,100);
+ $('#det').innerHTML=`<span class="tag">${esc(i.tag)}${i.mine?' · Generated for you':''}</span><h2>${esc(i.t)}</h2>
+ <div class="reach"><div><small>Estimated reach</small><b>${i.lo}–${i.hi}</b><small>views</small></div><div class="scale" aria-hidden="true"><i style="left:${i.lo/max*100}%;width:${(i.hi-i.lo)/max*100}%"></i></div></div>
+ <p class="note" style="margin-bottom:6px">Hook</p><blockquote class="hook">“${esc(i.hook)}”</blockquote>
+ <h3>Script outline</h3><ol>${i.out.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <h3>Why it works</h3><p>${esc(i.why)}</p>${i.src&&i.src.length?`<h3>Based on</h3><ul class="srcs">${i.src.map(x=>`<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a></li>`).join('')}</ul>`:''}
+ <h3>Breakdown</h3><div class="bd">${['Hook','Storytelling','Audio & music'].map((k,j)=>`<div><b>${k}</b><p>${esc(i.bd[j])}</p></div>`).join('')}</div>
+ <div class="acts"><button class="btn ink" id="cp" type="button">Copy script</button><button class="btn" id="chk" type="button">Check this hook</button>${i.mine?'<button class="btn" id="del" type="button">Delete</button>':''}</div>`;
+ const top=SEED.concat(mine).find(x=>x.id===cur)||L[0];
+ $('#nextHook').textContent='“'+top.hook+'”';$('#nextMeta').textContent=top.t+' · '+top.lo+'–'+top.hi+' estimated views';
+ save('gradus.cur',cur);
+}
+$('#ilist').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;cur=b.dataset.id;renderIdeas();if(innerWidth<1000)$('#det').scrollIntoView({block:'start'})});
+$('#det').addEventListener('click',async e=>{
+ const i=allIdeas().find(x=>x.id===cur);
+ if(e.target.id==='cp'){const txt=`${i.t}\n\nHook: ${i.hook}\n\n${i.out.map((s,j)=>(j+1)+'. '+s).join('\n')}`;try{await navigator.clipboard.writeText(txt);toast('Script copied')}catch(err){toast('Copy is blocked here')}}
+ if(e.target.id==='chk'){$('#hk').value=i.hook;tab('check');hook()}
+ if(e.target.id==='del'){mine=mine.filter(x=>x.id!==cur);save('gradus.ideas',mine);cur='';renderIdeas();toast('Idea deleted')}
+});
+$('#gen').addEventListener('submit',async e=>{
+ e.preventDefault();if(LIVE&&await liveIdea())return;const t=$('#topic').value.trim()||P.niche.toLowerCase();const f=$('#fmt').value,T=TPL[f];
+ const k=Math.floor(Math.random()*T.h.length),r=sizeReach(),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ const it={id:'m'+Date.now(),mine:1,t:cap(f==='Comparison'?t+': two ways compared':f==='Hack'?'The '+t+' shortcut':f==='Myth vs fact'?t+' myths, tested':f==='Day in the life'?'A day of '+t:'How to get '+t+' right'),tag:f+' · '+P.niche,lo:r[0],hi:r[1],hook:cap(T.h[k].replaceAll('{t}',t)),out:T.o.map(s=>s.replaceAll('{t}',t)),why:T.w,bd:['Puts the payoff or tension in the first line.','Three beats: problem, turn, result.',P.types.includes('Carousels')&&!P.types.includes('Reels')?'For a carousel, put the hook on slide one in large type.':'A trending sound at low volume under your voice.']};
+ mine.unshift(it);save('gradus.ideas',mine);cur=it.id;$('#topic').value='';renderIdeas();toast('New idea added');
+});
+renderIdeas();
+
+/* hook check */
+const RULES=[
+ ['Under 14 words',s=>s.split(/\s+/).filter(Boolean).length<=14],
+ ['Opens strong, no "hey guys" or "so today"',s=>s.length>0&&!/^(hey|hi|hello|so |welcome|today i)/i.test(s.trim())],
+ ['Includes a number or specific result',s=>/\d|one|two|three|five|ten/i.test(s)],
+ ['Speaks to the viewer or yourself directly',s=>/\b(you|your|i|i'm|my)\b/i.test(s)],
+ ['Creates tension or curiosity',s=>/\b(stop|never|wrong|mistake|secret|nobody|exactly|instead|winner|why|how|actually|truth)\b|\?/i.test(s)],
+ ['Promises a clear payoff',s=>/\b(save|faster|better|grow|earn|hours?|minutes?|money|free|easy|win|winner|instead|fix)\b/i.test(s)]
+];
+function hook(){
+ const s=$('#hk').value,res=RULES.map(([l,f])=>[l,f(s)]),n=res.filter(r=>r[1]).length,sc=Math.round(n/RULES.length*100);
+ $('#sc').innerHTML=sc+'<small>/100</small>';
+ $('#scv').textContent=sc>=84?'Strong hook. Film it.':sc>=50?'Close. Fix the open points below.':'Needs work before you film.';
+ $('#rl').innerHTML=res.map(([l,ok])=>`<li class="${ok?'ok':''}">${l}</li>`).join('');
+}
+$('#hk').addEventListener('input',hook);hook();
+function tab(t){document.querySelectorAll('#ideaTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('#t-list').hidden=t!=='list';$('#t-check').hidden=t!=='check'}
+$('#ideaTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
+
+/* ---------- brands ---------- */
+const small=avg(C.filter(c=>c.f<5000).map(c=>c.e)),mid=avg(C.filter(c=>c.f>=5000&&c.f<10000).map(c=>c.e)),big=avg(C.filter(c=>c.f>=10000).map(c=>c.e));
+$('#cmp').innerHTML=[['Under 5k',small],['5k – 10k',mid],['10k – 15k',big]].map(([l,v])=>`<div><span>${l}</span><i style="width:${v/small*100}%"></i><b>${v.toFixed(1)}%</b></div>`).join('');
+const SIZES=[['Any size',0,1e9],['Under 2.5k',0,2500],['2.5k – 5k',2500,5000],['5k – 15k',5000,1e9]];
+$('#bSize').innerHTML=SIZES.map((s,i)=>`<button type="button" class="chip" aria-pressed="${i===0}">${s[0]}</button>`).join('');
+$('#bNiche').value='AI & tech';
+function matched(){const sz=SIZES.find(s=>s[0]===chipVal($('#bSize'))[0])||SIZES[0];return C.filter(c=>c.ni===$('#bNiche').value&&c.f>=sz[1]&&c.f<sz[2])}
+function matchBrief(){const m=matched();$('#match').innerHTML=`<b>${m.length} matching creator${m.length===1?'':'s'}</b>${m.slice(0,4).map(c=>`<span class="pill">${esc(c.n)} · ${c.e.toFixed(1)}%</span>`).join('')}`}
+$('#bNiche').addEventListener('change',matchBrief);matchBrief();
+$('#brief').addEventListener('submit',e=>{
+ e.preventDefault();const b={brand:$('#bName').value.trim(),email:$('#bMail').value.trim(),niche:$('#bNiche').value,budget:$('#bBudget').value,size:chipVal($('#bSize'))[0],goal:$('#bGoal').value.trim(),at:new Date().toLocaleString()};
+ const all=load('gradus.briefs',[]);all.unshift(b);save('gradus.briefs',all);
+ const d=$('#done');d.classList.add('on');d.innerHTML=`<b>Brief saved for ${esc(b.brand)}.</b> ${matched().length} creators match. It's stored in this browser only, so nothing has been emailed yet.`;
+});
+
+/* ---------- home & ladder ---------- */
+let friends=load('gradus.friends',[]),scope='niche';
+const meRow=()=>({n:P.name||'You',h:P.handle,p:P.plat,ni:P.niche,f:P.fol,e:P.er,you:1});
+function pool(all){return C.filter(c=>all||c.ni===P.niche)}
+function ahead(){const a=pool(scope==='all').filter(c=>c.f>P.fol).sort((x,y)=>x.f-y.f);return a.length?a:C.filter(c=>c.f>P.fol).sort((x,y)=>x.f-y.f)}
+const card=(c,act)=>`<div class="cc"><div class="top"><div class="av">${initials(c.n)}</div><div><b>${esc(c.n)}</b><small>${esc(c.h)} · ${c.p}</small></div></div><dl><dt>Followers</dt><dd>${fmt(c.f)}</dd><dt>Engagement</dt><dd>${c.e.toFixed(1)}%</dd><dt>Avg views</dt><dd>${fmt(c.v)}</dd></dl>${act}</div>`;
+function renderHome(){
+ const up=ahead().slice(0,4),below=C.filter(c=>c.f<=P.fol).sort((a,b)=>b.f-a.f).slice(0,2);
+ const rungs=[...below.reverse(),meRow(),...up.slice(0,3)];
+ $('#climb').innerHTML=rungs.map(c=>`<div class="rung${c.you?' you':''}"><div class="av">${esc(initials(c.n))}</div><div><b>${c.you?'You':esc(c.n)}</b><small>${esc(c.ni)}</small></div><small>${fmt(c.f)}</small></div>`).join('');
+ $('#nextLvl').innerHTML=up.map(c=>card(c,`<div class="gap">${fmt(c.f-P.fol)} followers ahead of you</div>`)).join('')||'<p class="note">You are at the top of this niche.</p>';
+ const peers=C.filter(c=>Math.abs(c.f-P.fol)<1500&&!up.includes(c)).slice(0,4);
+ $('#friends').innerHTML=peers.map(c=>card(c,`<button class="btn" type="button" data-fr="${esc(c.h)}" aria-pressed="${friends.includes(c.h)}">${friends.includes(c.h)?'Following':'Follow'}</button>`)).join('')||'<p class="note">No creators at your level yet.</p>';
+}
+$('#friends').addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!b)return;const h=b.dataset.fr;friends=friends.includes(h)?friends.filter(x=>x!==h):[...friends,h];save('gradus.friends',friends);renderHome()});
+const READS=[
+ {t:'The first three seconds are a promise, not a hook',m:'4 min read',d:'Viewers stay when your opening tells them exactly what they will get, then you deliver it.',k:['Say the payoff in the first line, not the setup','Show the result on screen before you explain it','Cut every word before the promise']},
+ {t:'Small engaged audiences can out-earn big passive ones',m:'5 min read',d:'Why brands increasingly pay for trust and replies, not raw follower counts.',k:['Track engagement rate, saves and replies, not just followers','Pitch brands with your audience fit, not your size','Offer UGC and usage rights as part of a deal']},
+ {t:'Reply to every comment for your first 1,000',m:'3 min read',d:'Early replies turn viewers into regulars and teach you what to post next.',k:['Answer within the first hour after posting','Turn good questions into your next video','Pin the comment that best sums up the post']},
+ {t:'Post the same idea three ways',m:'3 min read',d:'One idea as a reel, a carousel and a story tells you which format your audience wants.',k:['Keep the hook identical across formats','Compare saves, not likes','Double down on the winner for two weeks']}
+];
+$('#reads').innerHTML=READS.map((r,i)=>`<button class="rd${i===0?' feat':''}" aria-expanded="false" type="button"><small>${r.m}</small><b style="margin-top:6px">${esc(r.t)}</b><p>${esc(r.d)}</p><ul class="more">${r.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></button>`).join('');
+$('#reads').addEventListener('click',e=>{const b=e.target.closest('.rd');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+function renderLadder(){
+ const L=[...pool(scope==='all'),meRow()].sort((a,b)=>b.f-a.f),mx=Math.max(...L.map(c=>c.f)),pos=L.findIndex(c=>c.you);
+ $('#ladIntro').textContent=`You're number ${pos+1} of ${L.length} in ${scope==='all'?'the whole network':P.niche}. ${pos?fmt(L[pos-1].f-P.fol)+' followers to the next rung.':'You lead this ladder.'}`;
+ $('#ladder').innerHTML=L.map((c,i)=>`<li class="${c.you?'you':''}"><span class="lv">#${i+1}</span><div><b>${c.you?'You · '+esc(c.n):esc(c.n)}</b><small>${esc(c.ni)} · ${c.p} · ${c.e.toFixed(1)}%</small></div><div class="bar"><i style="width:${c.f/mx*100}%"></i></div><span class="num">${fmt(c.f)}</span></li>`).join('');
+}
+$('#ladScope').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scope=b.dataset.x;$('#ladScope').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLadder();renderHome()});
+
+/* ---------- onboarding ---------- */
+let st=0;const O={niche:P.niche,plat:P.plat,fol:P.fol,goal:P.goal||10000,why:P.why||'Paid partnerships',city:P.city||'Atlanta, GA',comms:[...(P.comms||[])]};
+const OB=[
+ ()=>`<h1>Tell us your vision</h1><p class="note big">Pick the niche that fits what you create.</p><div class="opts" data-k="niche">${NICHES.map(n=>`<button type="button" class="chip" aria-pressed="${O.niche===n}">${n}</button>`).join('')}</div>`,
+ ()=>`<h1>Where you post</h1><p class="note big">Your main platform. You can add others later.</p><div class="opts" data-k="plat">${PLATS.map(n=>`<button type="button" class="chip" aria-pressed="${O.plat===n}">${n}</button>`).join('')}</div>`,
+ ()=>`<h1>Where you're based</h1><p class="note big">Your city and communities, so we can find local grants, consultants and networks.</p><label for="obCity">City</label><input id="obCity" list="cities" value="${esc(O.city)}"><label style="margin-top:20px">Communities (optional, pick any)</label><div class="opts" data-k="comms" data-multi="1">${COMMS.map(n=>`<button type="button" class="chip" aria-pressed="${O.comms.includes(n)}">${n}</button>`).join('')}</div>`,
+ ()=>`<h1>Where you are</h1><p class="note big">Roughly how many followers do you have today?</p><label for="obFol">Followers</label><input id="obFol" type="number" min="0" inputmode="numeric" value="${O.fol}">`,
+ ()=>`<h1>Where you're going</h1><p class="note big">Set a follower goal and what you want it to unlock.</p><div class="grid2"><div><label for="obGoal">Follower goal</label><input id="obGoal" type="number" min="0" inputmode="numeric" value="${O.goal}"></div><div><label for="obWhy">I want to unlock</label><select id="obWhy">${OPEN.concat(['A full-time income','A community']).map(o=>`<option${o===O.why?' selected':''}>${o}</option>`).join('')}</select></div></div>`
+];
+function renderOb(){$('#steps').innerHTML=OB.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('');$('#obBody').innerHTML=`<span class="note">Step ${st+1} of ${OB.length}</span>`+OB[st]();$('#obBack').style.visibility=st?'visible':'hidden';$('#obNext').textContent=st===OB.length-1?'Finish':'Continue'}
+$('#obBody').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const g=c.parentElement;if(g.dataset.multi){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');O[g.dataset.k]=chipVal(g);return}g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));O[g.dataset.k]=c.textContent});
+$('#obBody').addEventListener('input',e=>{if(e.target.id==='obFol')O.fol=+e.target.value||0;if(e.target.id==='obGoal')O.goal=+e.target.value||0;if(e.target.id==='obWhy')O.why=e.target.value;if(e.target.id==='obCity')O.city=e.target.value});
+$('#obBody').addEventListener('change',e=>{if(e.target.id==='obWhy')O.why=e.target.value});
+$('#obBack').addEventListener('click',()=>{st=Math.max(0,st-1);renderOb()});
+$('#obNext').addEventListener('click',()=>{if(st<OB.length-1){st++;renderOb();return}Object.assign(P,{city:O.city.trim()||P.city,comms:O.comms,niche:O.niche,plat:O.plat,fol:O.fol,goal:O.goal,why:O.why,at:new Date().toLocaleString()});save('gradus.profile',P);fillProfile();preview();head();savedAt();renderIdeas();renderHome();syncConnect();st=0;location.hash='#home';toast('You\'re all set')});
+
+/* ---------- live backend (Claude + Tavily) ---------- */
+let LIVE=false;
+const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?String(u):'#';
+async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||('Error '+r.status));return j}
+const creator=()=>({niche:P.niche,platform:P.plat,followers:P.fol,engagement:P.er,types:P.types});
+async function liveIdea(){
+ const b=$('#gen button[type=submit]');b.disabled=true;b.innerHTML='<span class="spin"></span>Researching…';
+ try{const t=$('#topic').value.trim(),f=$('#fmt').value,d=await api('/api/idea',{...creator(),topic:t,format:f}),r=sizeReach();
+  const it={id:'m'+Date.now(),mine:1,t:d.title,tag:f+' · '+P.niche+' · Live',lo:r[0],hi:r[1],hook:d.hook,out:d.outline,why:d.why,bd:[d.breakdown.hook,d.breakdown.storytelling,d.breakdown.audio],src:d.sources};
+  mine.unshift(it);save('gradus.ideas',mine);cur=it.id;$('#topic').value='';renderIdeas();toast('New idea from this week\'s news');return true}
+ catch(err){toast(err.message+' Using a template instead.');return false}
+ finally{b.disabled=false;b.textContent='Generate idea'}}
+const tcard=(b,p,u)=>`<div class="tcard"><b>${esc(b)}</b><p>${esc(p)}</p><a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">Source</a></div>`;
+async function loadTrends(){$('#trends').innerHTML='<p class="note"><span class="spin"></span>Searching this week\'s news…</p>';
+ try{const d=await api('/api/trends',creator());$('#trends').innerHTML=d.trends.map(t=>tcard(t.title,t.summary+' '+t.angle,t.source_url)).join('')||'<p class="note">Nothing new found this week.</p>'}catch(err){$('#trends').innerHTML=`<p class="note">${esc(err.message)}</p>`}}
+async function loadBrands(){$('#pitch').innerHTML='<p class="note"><span class="spin"></span>Searching…</p>';
+ try{const d=await api('/api/brands',creator());$('#pitch').innerHTML=d.brands.map(b=>tcard(b.name,b.what+' '+b.pitch,b.source_url)).join('')||'<p class="note">No brands found. Try again later.</p>'}catch(err){$('#pitch').innerHTML=`<p class="note">${esc(err.message)}</p>`}}
+$('#trRef').addEventListener('click',loadTrends);$('#brRef').addEventListener('click',loadBrands);
+$('#rwBtn').addEventListener('click',async()=>{const b=$('#rwBtn');b.disabled=true;$('#rw').innerHTML='<p class="note" style="margin-top:12px"><span class="spin"></span>Asking Claude…</p>';
+ try{const d=await api('/api/hook',{hook:$('#hk').value,niche:P.niche});$('#rw').innerHTML=`<p style="margin-top:14px"><b>Claude: ${d.score}/100.</b> ${esc(d.verdict)}</p><ul class="rwl">${d.rewrites.map(x=>`<li><span>${esc(x)}</span><button class="btn" type="button" data-use="${esc(x)}">Use</button></li>`).join('')}</ul>`}
+ catch(err){$('#rw').innerHTML=`<p class="note">${esc(err.message)}</p>`}finally{b.disabled=false}});
+$('#rw').addEventListener('click',e=>{const u=e.target.closest('[data-use]');if(u){$('#hk').value=u.dataset.use;hook()}});
+
+/* ---------- connect ---------- */
+const KINDS={grant:['Grants','Funding you can apply for','M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'],consultant:['Consultants','Advisors, mentors and support centers','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6'],community:['Communities','Chambers, networks and events','M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a3 3 0 1 0 0-6M3 20c0-3 3-5 6-5s6 2 6 5M17 15c2.5 0 4 2 4 5'],business:['Businesses','Partners, suppliers and collaborators','M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6']};
+const SAMPLE={
+ grant:[{name:'Neighborhood Storefront Grant',summary:'Matching funds for facade, signage and equipment upgrades for small storefront businesses.',amount:'Up to $10,000',deadline:'Rolling',eligibility:'Businesses under 20 employees inside city limits',address:'',neighborhood:'Citywide',website:'',phone:'',source_url:''},
+  {name:'Founders Fund for Underrepresented Owners',summary:'Annual cash grants and coaching for owners from underrepresented communities.',amount:'$5,000 – $25,000',deadline:'Applications open each spring',eligibility:'Majority-owned by a member of an underrepresented community',address:'',neighborhood:'National',website:'',phone:'',source_url:''}],
+ consultant:[{name:'Small Business Development Center',summary:'Free one-on-one advising on business plans, financing and marketing.',amount:'Free',deadline:'',eligibility:'Any small business',address:'',neighborhood:'Downtown',website:'',phone:'',source_url:''}],
+ community:[{name:'Local Business Owners Network',summary:'Monthly mixers, a member directory and a referral program for owners in the city.',amount:'',deadline:'',eligibility:'Owners and founders',address:'',neighborhood:'Midtown',website:'',phone:'',source_url:''}],
+ business:[{name:'Corner Roastery',summary:'Coffee shop that hosts local makers for weekend pop-ups.',amount:'',deadline:'',eligibility:'',address:'',neighborhood:'West End',website:'',phone:'',source_url:''}]};
+let ck='grant',cres={},saved=load('gradus.saved',[]),cmap=null,clayer=null,leaflet=null;
+$('#kinds').innerHTML=Object.entries(KINDS).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===ck}">${v[0]}</button>`).join('');
+const ico=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${d}"/></svg>`;
+function syncConnect(){$('#cCity').value=P.city||'';chipSet($('#cComms'),COMMS,P.comms||[]);$('#cCat').value=$('#cCat').value||'';renderOpps()}
+function renderOpps(){$('#oppTitle').textContent='Opportunities in '+(P.city||'your city');$('#opps').innerHTML=Object.entries(KINDS).map(([k,v])=>{const n=saved.filter(x=>x.kind===k).length;return`<button class="opp" type="button" data-k="${k}">${ico(v[2])}<b>${v[0]}</b><small>${v[1]}${n?` · ${n} saved`:''}</small></button>`}).join('')}
+$('#opps').addEventListener('click',e=>{const b=e.target.closest('.opp');if(!b)return;setKind(b.dataset.k);location.hash='#connect';if(LIVE&&!cres[ck])runSearch()});
+function setKind(k){ck=k;$('#kinds').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#catBox label').textContent=k==='business'?'Businesses to find':'Your type of business';$('#cCat').placeholder=k==='business'?'e.g. caterers, venues, photographers':'e.g. bakery, salon, content studio';$('#cCat').value=k==='business'?($('#cCat').dataset.b||''):(P.btype||'');showList()}
+$('#kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(ck==='business')$('#cCat').dataset.b=$('#cCat').value;setKind(b.dataset.k)}});
+const isSaved=x=>saved.some(s=>s.name===x.name&&s.kind===ck);
+const mapsUrl=x=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([x.name,x.address||x.neighborhood,cres[ck]?.city||P.city].filter(Boolean).join(' '));
+function lcard(x,i,mode){
+ const rows=[['Amount',x.amount],['Deadline',x.deadline],['Who it\'s for',x.eligibility],['Address',x.address],['Area',x.neighborhood],['Phone',x.phone]].filter(r=>r[1]);
+ return`<article class="lc" data-i="${i}"><span class="k">${KINDS[x.kind||ck][0].replace(/s$/,'')}${x.city?' · '+esc(x.city):''}</span><h3>${esc(x.name)}</h3><p>${esc(x.summary)}</p>
+ ${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:''}
+ <div class="links">${safeUrl(x.website)!=='#'?`<a href="${esc(safeUrl(x.website))}" target="_blank" rel="noopener">Website</a>`:''}${x.source_url?`<a href="${esc(safeUrl(x.source_url))}" target="_blank" rel="noopener">Source</a>`:''}<a href="${esc(mapsUrl(x))}" target="_blank" rel="noopener">Directions</a>
+ ${mode==='saved'?`<button class="btn" type="button" data-rm="${i}">Remove</button>`:`<button class="btn" type="button" data-sv="${i}" aria-pressed="${isSaved(x)}">${isSaved(x)?'Saved':'Save'}</button>`}</div>
+ ${mode==='saved'?`<div class="track2"><select data-st="${i}" aria-label="Status">${['Saved','Contacted','Applied','Meeting set','Joined','Not a fit'].map(o=>`<option${o===x.status?' selected':''}>${o}</option>`).join('')}</select><textarea data-nt="${i}" placeholder="Notes" aria-label="Notes">${esc(x.notes||'')}</textarea></div>`:''}</article>`}
+function showList(){
+ const r=cres[ck];
+ if(!LIVE){$('#cres').classList.remove('withmap');$('#mapWrap').hidden=true;$('#clist').innerHTML=`<div class="banner">These are sample results with made-up names. Live search needs the Gradus server: run <code>uv run server.py</code> and open localhost:8000.</div>`+SAMPLE[ck].map((x,i)=>lcard(x,i)).join('');return}
+ if(!r){$('#cres').classList.remove('withmap');$('#mapWrap').hidden=true;$('#clist').innerHTML=`<p class="note">Pick a city and press Search.</p>`;return}
+ $('#clist').innerHTML=r.items.length?r.items.map((x,i)=>lcard(x,i)).join(''):'<p class="note">Nothing specific found. Try another city or fewer filters.</p>';
+ drawMap(r);
+}
+$('#cForm').addEventListener('submit',e=>{e.preventDefault();runSearch()});
+async function runSearch(){
+ const city=$('#cCity').value.trim()||P.city||'Atlanta, GA',comms=chipVal($('#cComms')),cat=$('#cCat').value.trim();
+ if(!LIVE){showList();toast('Sample results only. Start the server for live search.');return}
+ const b=$('#cGo');b.disabled=true;$('#cMsg').innerHTML='<span class="spin"></span>Searching the web and reading results. This takes about 20 seconds.';
+ try{const d=await api('/api/connect',{kind:ck,city,communities:comms,category:ck==='business'?cat:'',business:P.btype||cat,query:$('#cQ').value});
+  cres[ck]={city,items:d.listings.map(x=>({...x,kind:ck,city})),pts:{}};showList();$('#cMsg').textContent=d.listings.length+' found in '+city+'.';geo(ck)}
+ catch(err){$('#cMsg').textContent=err.message}finally{b.disabled=false}}
+async function geo(k){const r=cres[k],items=r.items.map((x,i)=>({id:String(i),address:x.address,city:r.city}));if(!items.length)return;
+ $('#mapNote').innerHTML='<span class="spin"></span>Placing addresses on the map…';
+ try{const d=await api('/api/geocode',{items});r.pts=d.points;r.center=d.center;if(ck===k)drawMap(r)}catch(err){$('#mapNote').textContent='Map unavailable: '+err.message}}
+function loadLeaflet(){if(leaflet)return leaflet;leaflet=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.append(c);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=()=>ok(window.L);s.onerror=no;document.head.append(s)});return leaflet}
+async function drawMap(r){
+ $('#cres').classList.add('withmap');$('#mapWrap').hidden=false;
+ const n=Object.keys(r.pts||{}).length;$('#mapNote').textContent=r.center===undefined?'':n?`${n} of ${r.items.length} places have a street address on the map. Use Directions for the rest.`:'None of these results list a street address. Use Directions on each card.';
+ let L;try{L=await loadLeaflet()}catch(e){$('#mapNote').textContent='Map library could not load.';return}
+ if(!cmap){cmap=L.map('map',{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(cmap);clayer=L.layerGroup().addTo(cmap)}
+ setTimeout(()=>cmap.invalidateSize(),50);clayer.clearLayers();const pts=[];
+ Object.entries(r.pts||{}).forEach(([i,p])=>{const x=r.items[+i];const m=L.circleMarker([p.lat,p.lon],{radius:9,color:'#2b1a12',weight:2,fillColor:'#ff7a3d',fillOpacity:1}).addTo(clayer);const el=document.createElement('b');el.textContent=x.name;m.bindPopup(el);m.on('click',()=>{const c=document.querySelector(`#clist .lc[data-i="${i}"]`);document.querySelectorAll('#clist .lc').forEach(z=>z.classList.toggle('on',z===c));c?.scrollIntoView({block:'nearest',behavior:'smooth'})});pts.push([p.lat,p.lon])});
+ if(pts.length)cmap.fitBounds(pts,{padding:[30,30],maxZoom:14});else if(r.center)cmap.setView([r.center.lat,r.center.lon],11);else cmap.setView([39.5,-98.35],4);
+}
+$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;const src=LIVE?cres[ck].items:SAMPLE[ck].map(x=>({...x,kind:ck}));const x=src[+b.dataset.sv];
+ if(isSaved(x))saved=saved.filter(s=>!(s.name===x.name&&s.kind===ck));else saved.unshift({...x,kind:ck,status:'Saved',notes:'',at:new Date().toLocaleString()});
+ save('gradus.saved',saved);showList();renderSaved();renderOpps()});
+function renderSaved(){$('#svN').textContent=saved.length?'('+saved.length+')':'';$('#slist').innerHTML=saved.length?saved.map((x,i)=>lcard(x,i,'saved')).join(''):'<p class="note">Save grants, consultants, communities and businesses here to track who you\'ve contacted and what you\'ve applied for.</p>'}
+$('#slist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;saved.splice(+b.dataset.rm,1);save('gradus.saved',saved);renderSaved();renderOpps()});
+$('#slist').addEventListener('change',e=>{const t=e.target;if(t.dataset.st){saved[+t.dataset.st].status=t.value;save('gradus.saved',saved)}});
+$('#slist').addEventListener('input',e=>{const t=e.target;if(t.dataset.nt){saved[+t.dataset.nt].notes=t.value;save('gradus.saved',saved)}});
+$('#cTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#cTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#c-find').hidden=b.dataset.t!=='find';$('#c-saved').hidden=b.dataset.t!=='saved';if(b.dataset.t==='find'&&cmap)setTimeout(()=>cmap.invalidateSize(),50)});
+function renderConnect(){showList();renderSaved()}
+syncConnect();setKind('grant');renderSaved();
+fetch('/api/status').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.live)return;LIVE=true;document.querySelectorAll('.live').forEach(x=>x.hidden=false);loadTrends();showList()}).catch(()=>{});
+
+/* ---------- routing ---------- */
+const PAGES=['home','connect','ladder','overview','creators','ideas','brands','profile','start'];
+function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#p-'+x).classList.toggle('on',x===p));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(p==='creators')rows();if(p==='ladder')renderLadder();if(p==='home')renderHome();if(p==='connect')renderConnect();if(p==='start')renderOb();scrollTo(0,0)}
+addEventListener('hashchange',route);rows();route();
+}
+</script>
+</body>
+</html>
