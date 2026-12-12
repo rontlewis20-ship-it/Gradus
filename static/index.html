@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gradus</title>
-<meta name="claude:search" content="Gradus is a one-stop growth app for small businesses and creators, in warm orange and peach colours with illustrated main-street shop scenes on its home page: a Connect page that finds grants, consultants, identity communities such as Black-owned business networks, and local businesses in any city, plus a home page with your next level, a follower ladder, a four-step onboarding, an overview of engagement by follower size, a searchable creator table, an idea studio with hooks, script outlines and a hook checker, a brief form for brands and an editable creator profile. Clean black-and-white layout with a sidebar, grey panels and a yellow accent. Similar to a creator analytics dashboard or influencer marketplace.">
+<meta name="claude:search" content="Gradus is a one-stop growth app with separate sign-up paths for small businesses and creators, plus a hire-creators brief for businesses, in warm orange and peach colours with illustrated main-street shop scenes on its home page: a Connect page that finds grants, consultants, identity communities such as Black-owned business networks, and local businesses in any city, plus a home page with your next level, a follower ladder, a four-step onboarding, an overview of engagement by follower size, a searchable creator table, an idea studio with hooks, script outlines and a hook checker, a brief form for brands and an editable creator profile. Clean black-and-white layout with a sidebar, grey panels and a yellow accent. Similar to a creator analytics dashboard or influencer marketplace.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -131,6 +131,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
 .pic p{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.45}
 .nl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:14px;align-items:start}
 .nl .cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.join{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.jc{border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.jc h3{font-size:22px}.jc p{color:var(--mute);font-size:15px;margin-bottom:auto}
+.jc.main{background:var(--plane);border-color:var(--plane)}.jc.main .pill{background:var(--bg)}
+.tp{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap;vertical-align:1px}
+.tp.biz{background:var(--acc);color:var(--accink)}
 /* connect */
 .opps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .opp{all:unset;box-sizing:border-box;cursor:pointer;border-radius:16px;padding:20px;background:var(--soft);display:flex;flex-direction:column;gap:6px;min-height:150px}
@@ -168,6 +174,25 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.big2{grid-template-columns:repeat(2,minmax(0,1fr))}.big2 .chip{min-height:96px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:16px 18px;text-align:left}.big2 .chip b{font-size:18px}.big2 .chip small{font-size:14px;opacity:.75;font-weight:400}
+.lsw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.lsw button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:16px;padding:16px 20px;border:1px solid var(--line);display:flex;flex-direction:column;gap:2px;transition:background .15s}
+.lsw button b{font-size:20px;letter-spacing:-.015em}.lsw button small{font-size:14px;color:var(--mute)}
+.lsw button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lsw button[aria-selected=true] small{color:inherit;opacity:.75}
+.lsw button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ldiag{border-radius:22px;background:var(--soft);padding:clamp(18px,3vw,30px);animation:fade .2s ease}
+.ldiag.biz{background:var(--plane)}
+@keyframes fade{from{opacity:.3}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ldiag{animation:none}.lsw button{transition:none}}
+.lfig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.lfig div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.lfig b{display:block;font-size:26px;letter-spacing:-.03em;line-height:1.1}.lfig small{font-size:13px;color:var(--mute)}
+.ldiag .ladder{position:relative;padding-left:26px}
+.ldiag .ladder::before,.ldiag .ladder::after{content:"";position:absolute;top:6px;bottom:6px;width:4px;border-radius:2px;background:var(--mute);opacity:.35}
+.ldiag .ladder::before{left:0}.ldiag .ladder::after{left:18px}
+.ldiag .ladder li{position:relative;background:var(--bg)}
+.ldiag .ladder li::before{content:"";position:absolute;left:-26px;top:50%;width:22px;height:4px;border-radius:2px;background:var(--mute);opacity:.35}
+.ldiag .ladder li.you::before{background:var(--acc);opacity:1}
 /* onboarding */
 .ob{max-width:720px;margin:0 auto}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:36px}
@@ -262,6 +287,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
  .homehero,.reads,.cres.withmap{grid-template-columns:minmax(0,1fr)}
  .mapwrap{position:static}#map{height:320px}
  .opps,.pics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .join{grid-template-columns:minmax(0,1fr)}
  .nl{grid-template-columns:minmax(0,1fr)}
  .rd.feat{grid-row:auto}
  .hero,.lower,.studio,.brand,.prof,.check{grid-template-columns:minmax(0,1fr)}
@@ -301,9 +327,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <a href="#connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5l2.5 8M15.5 7.5l-2.5 8M9 6h6"/></svg>Connect</a>
   <a href="#ladder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 2v20M17 2v20M7 7h10M7 12h10M7 17h10"/></svg>Ladder</a>
   <a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</a>
-  <a href="#creators"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg>Creators</a>
+  <a href="#creators"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg>Directory</a>
   <a href="#ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Idea studio</a>
-  <a href="#brands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/></svg>For brands</a>
+  <a href="#brands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/></svg>Hire creators</a>
   <a href="#profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</a>
  </nav>
  <a class="me" href="#profile"><div class="av" id="meAv">G</div><div><b id="meName">Your profile</b><span id="meHandle">Set up</span></div></a>
@@ -320,6 +346,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   </div>
   <div class="street" id="street" role="img" aria-label="Illustration of a sunny main street with a bakery, a barbershop and a flower shop"></div>
  </div>
+ <div class="head" style="margin-top:44px"><div><h2>Join Gradus</h2><p>Pick the path that fits you.</p></div></div>
+ <div class="join">
+  <div class="jc main"><span class="pill">For owners</span><h3>I run a small business</h3><p>Grow your business's social pages, then find grants, consultants, communities and local partners in your city.</p><button class="btn ink" type="button" data-role="Small business">Sign up as a business</button></div>
+  <div class="jc"><span class="pill">For creators</span><h3>I'm a creator</h3><p>Grow your audience with ideas and hook checks, climb the ladder and get matched with businesses that hire creators.</p><button class="btn" type="button" data-role="Creator">Sign up as a creator</button></div>
+  <div class="jc"><span class="pill">For businesses hiring</span><h3>I want to work with creators</h3><p>Send a brief and get matched with creators in your niche whose audiences actually engage.</p><a class="btn" href="#brands">Send a brief</a></div>
+ </div>
  <div class="head" style="margin-top:44px"><div><h2>Small shops, big starts</h2><p>Every business on your street started with one customer.</p></div></div>
  <div class="pics" id="pics"></div>
  <div class="head" style="margin-top:40px"><div><h2 id="oppTitle">Opportunities near you</h2><p>Live search across the web, filtered to your city and your communities.</p></div><a class="btn" href="#connect">Open Connect</a></div>
@@ -330,9 +362,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <div class="head" style="margin-top:40px"><div><h2>Brands to pitch</h2><p>Brands in your niche that work with small accounts.</p></div><button class="btn" type="button" id="brRef">Find brands</button></div>
   <div class="cards" id="pitch"><p class="note">Click Find brands to search.</p></div>
  </div>
- <div class="head" style="margin-top:40px"><div><h2>Your next level</h2><p>Creators in your niche with a little more reach than you. Study what they do.</p></div><a class="btn" href="#ladder">Full ladder</a></div>
+ <div class="head" style="margin-top:40px"><div><h2>Your next level</h2><p>Creators and small businesses in your niche with a little more reach than you. Study what they do.</p></div><a class="btn" href="#ladder">Full ladder</a></div>
  <div class="nl"><div class="climb" id="climb"></div><div class="cards" id="nextLvl"></div></div>
- <div class="head" style="margin-top:40px"><div><h2>Your friends on the climb</h2><p>Creators at your level you can trade feedback and collabs with.</p></div></div>
+ <div class="head" style="margin-top:40px"><div><h2>Your friends on the climb</h2><p>Creators and small businesses at your level you can trade feedback and collabs with.</p></div></div>
  <div class="cards" id="friends"></div>
  <div class="head" style="margin-top:40px"><div><h2>What the next level is reading</h2></div></div>
  <div class="reads" id="reads"></div>
@@ -365,8 +397,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 <!-- LADDER -->
 <section class="page" id="p-ladder">
- <div class="head"><div><h1>Your ladder</h1><p id="ladIntro"></p></div><div class="seg" id="ladScope"><button aria-pressed="true" data-x="niche">My niche</button><button aria-pressed="false" data-x="all">Everyone</button></div></div>
- <ol class="ladder" id="ladder"></ol>
+ <div class="head"><div><h1>Your ladder</h1><p>Creators and small businesses climb separately. Hover over a ladder's name to switch between them.</p></div><div class="seg" id="ladScope"><button aria-pressed="true" data-x="niche">My niche</button><button aria-pressed="false" data-x="all">Everyone</button></div></div>
+ <div class="lsw" id="lsw" role="tablist">
+  <button type="button" role="tab" data-l="creator" aria-selected="true"><b>Creators</b><small id="ls-creator"></small></button>
+  <button type="button" role="tab" data-l="biz" aria-selected="false"><b>Small businesses</b><small id="ls-biz"></small></button>
+ </div>
+ <div class="ldiag" id="ld-creator" role="tabpanel"><div class="lfig" id="lf-creator"></div><ol class="ladder" id="lad-creator"></ol></div>
+ <div class="ldiag biz" id="ld-biz" role="tabpanel" hidden><div class="lfig" id="lf-biz"></div><ol class="ladder" id="lad-biz"></ol></div>
  <p class="note" style="margin-top:16px">Sample data.</p>
 </section>
 
@@ -383,7 +420,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <section class="page" id="p-overview">
  <div class="head"><div>
   <h1>Small accounts.<br>Real engagement. Actual data.</h1>
-  <p>Every creator here has between 1,000 and 15,000 followers and is growing. See how they earn attention, what they post, and where your account fits.</p>
+  <p>Every creator and small business here has between 1,000 and 15,000 followers and is growing. See how they earn attention, what they post, and where your account fits.</p>
  </div></div>
  <div class="hero">
   <div class="figs" id="figs"></div>
@@ -410,15 +447,15 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 <!-- CREATORS -->
 <section class="page" id="p-creators">
- <div class="head"><div><h1>Creators</h1><p>Followers, engagement and average views for every creator in the network.</p></div></div>
+ <div class="head"><div><h1>Directory</h1><p>Creators and small businesses in the network: followers, engagement and average views.</p></div></div>
  <div class="tools">
   <input id="q" type="search" placeholder="Search name, handle or niche" aria-label="Search creators">
-  <div class="seg" id="plat"></div>
+  <div class="seg" id="ktype"></div><div class="seg" id="plat"></div>
   <select id="niche" aria-label="Niche"></select>
   <span class="note" id="count"></span>
  </div>
  <div class="scroll"><table class="stack">
-  <thead><tr><th>Creator</th><th>Platform</th><th>Niche</th><th class="num"><button data-s="f">Followers</button></th><th class="num"><button data-s="e">Engagement ↓</button></th><th class="num"><button data-s="v">Avg views</button></th></tr></thead>
+  <thead><tr><th>Account</th><th>Platform</th><th>Niche</th><th class="num"><button data-s="f">Followers</button></th><th class="num"><button data-s="e">Engagement ↓</button></th><th class="num"><button data-s="v">Avg views</button></th></tr></thead>
   <tbody id="rows"></tbody>
  </table></div>
  <p class="note" style="margin-top:16px">Sample data. Click a column heading to sort.</p>
@@ -460,7 +497,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 <!-- BRANDS -->
 <section class="page" id="p-brands">
- <div class="head"><div><h1>Work with small creators</h1><p>Tell us about your campaign and we'll match you with creators whose audiences actually listen.</p></div></div>
+ <div class="head"><div><h1>Hire creators for your business</h1><p>For businesses that want to work with creators. This is separate from your own Gradus account: tell us about your campaign and we'll match you with creators whose audiences actually listen.</p></div></div>
  <div class="brand">
   <div class="why">
    <h2>Why smaller creators convert better</h2>
@@ -491,7 +528,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
  <div class="prof">
   <form class="card" id="pf">
    <div class="grid2">
-    <div><label for="pName">Name</label><input id="pName" autocomplete="name"></div>
+    <div class="full"><label for="pRole">Account type</label><select id="pRole"><option>Small business</option><option>Creator</option></select></div>
+    <div><label for="pName">Your name</label><input id="pName" autocomplete="name"></div>
     <div><label for="pHandle">Handle</label><input id="pHandle" placeholder="@yourhandle"></div>
     <div><label for="pPlat">Main platform</label><select id="pPlat"><option>Instagram</option><option>TikTok</option><option>YouTube</option></select></div>
     <div><label for="pFol">Followers</label><input id="pFol" type="number" min="0" inputmode="numeric"></div>
@@ -563,6 +601,7 @@ function truck(id){const W=320,H=220,G=204;return scene(id,W,H,backdrop(W,G)+gro
 <rect x="26" y="136" width="26" height="58" rx="3" fill="#3d2a1f"/><rect x="30" y="142" width="18" height="2" fill="#fff4e4"/><rect x="30" y="150" width="14" height="2" fill="#fff4e4"/><rect x="30" y="158" width="16" height="2" fill="#fff4e4"/><path d="M30 194l-6 10M48 194l6 10" stroke="#3d2a1f" stroke-width="3"/>`)}
 const PICS=[['b','bakery','Start where you are.','Every regular was once a first-time customer.'],['c','barber','Your block is your first audience.','Show up for your neighbors and they show up for you.'],['f','flowers','Small and steady grows.','One post, one partner, one grant at a time.'],['t','truck','Take it to the people.','Go where your customers already are.']];
 $('#street').innerHTML=street();
+document.querySelector('.join').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(!b)return;O.role=b.dataset.role;st=0;location.hash='#start';if(location.hash==='#start')renderOb()});
 $('#pics').innerHTML=PICS.map(([id,k,t,d])=>`<figure class="pic" style="margin:0">${k==='truck'?truck(id):shopCard(id,k)}<div><b>${t}</b><p>${d}</p></div></figure>`).join('');
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -577,13 +616,17 @@ const NICHES=['AI & tech','Fitness','Food','Personal finance','Beauty','Travel',
 const PLATS=['Instagram','TikTok','YouTube'];
 const NAMES=['Ava Reyes','Theo Marsh','Mira Osei','Jules Park','Noah Lindqvist','Priya Nair','Leo Castillo','Sana Haddad','Owen Brooks','Ines Duarte','Kai Tanaka','Ruby Flynn','Malik Grant','Elena Voss','Sam Ortiz','Hana Kim','Felix Moreau','Zoe Adler','Ravi Menon','Lena Fischer','Diego Ruiz','Maya Cohen','Arlo Bennett','Nia Okafor','Hugo Laurent','Ivy Chen','Tomas Silva','Freya Holm','Omar Aziz','Clara Novak','Ezra Wolfe','Lucia Romano','Ben Achebe','Tess Morgan','Yuki Sato','Max Keller','Amara Diallo','Cole Rivera'];
 let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const BIZ={'AI & tech':['ByteFix Repair','Circuit Corner'],'Fitness':['Ironside Gym','Flow Yoga Studio'],'Food':['Sunrise Bakery',"Mama Dee's Kitchen"],'Personal finance':['Ledger & Co Bookkeeping','Bright Tax Prep'],'Beauty':['Glow Bar Salon','Crown Braids Studio'],'Travel':['Harbor Walking Tours','Atlas Travel Co'],'Gaming':['Level Up Games','Pixel Arcade Bar'],'Education':['Bright Minds Tutoring','Little Scholars Academy']};
+const bizUsed={};
 const C=NAMES.map((n,i)=>{
  const f=Math.round((1100+rnd()**1.8*13400)/10)*10;
  const e=Math.max(2.1,Math.min(11.8,10.2-f/1900+(rnd()-.5)*2.6));
  const p=PLATS[Math.floor(rnd()*3)];
  const v=f*(p==='TikTok'?.62:p==='YouTube'?.34:.41)*(e/6);
- return{n,h:'@'+n.toLowerCase().replace(/\s+/,'.').replace(/[^a-z.]/g,''),p,ni:NICHES[i%NICHES.length],f,e:Math.round(e*10)/10,v:Math.round(v/10)*10};
+ const ni=NICHES[i%NICHES.length],k=i%3===2&&(bizUsed[ni]||0)<2?'biz':'creator';if(k==='biz')n=BIZ[ni][(bizUsed[ni]=(bizUsed[ni]||0)+1)-1];
+ return{n,k,h:'@'+n.toLowerCase().replace(/&/g,'and').replace(/\s+/g,k==='biz'?'':'.').replace(/[^a-z.]/g,''),p,ni,f,e:Math.round(e*10)/10,v:Math.round(v/10)*10};
 });
+const TP=c=>`<span class="tp${c.k==='biz'?' biz':''}">${c.k==='biz'?'Small business':'Creator'}</span>`;
 const avg=a=>a.reduce((s,x)=>s+x,0)/(a.length||1);
 const TIERS=[['1k – 2.5k',0,2500],['2.5k – 5k',2500,5000],['5k – 10k',5000,10000],['10k – 15k',10000,1e9]];
 const tierAvg=TIERS.map(([l,a,b])=>({l,e:avg(C.filter(c=>c.f>=a&&c.f<b).map(c=>c.e)),n:C.filter(c=>c.f>=a&&c.f<b).length}));
@@ -592,17 +635,19 @@ const tierAvg=TIERS.map(([l,a,b])=>({l,e:avg(C.filter(c=>c.f>=a&&c.f<b).map(c=>c
 const reach=C.reduce((s,c)=>s+c.f,0), er=avg(C.map(c=>c.e));
 $('#figs').innerHTML=[['Creators in the network',C.length,'growing accounts'],['Combined reach',fmt(reach),'followers'],['Average engagement',er.toFixed(1)+'%','vs about 1–3% for large accounts']].map(([l,v,s])=>`<div class="fig"><small>${l}</small><b>${v}</b><em>${s}</em></div>`).join('');
 const maxE=Math.max(...tierAvg.map(t=>t.e));
-$('#tiers').innerHTML=tierAvg.map((t,i)=>`<div class="tier"><span>${t.l}</span><div class="track"><div class="fill${i===0?' top':''}" style="width:${t.e/maxE*100}%">${t.e.toFixed(1)}%</div></div></div>`).join('')+`<p class="note">Followers · ${tierAvg.map(t=>t.n).join(' / ')} creators per group</p>`;
-$('#lb').innerHTML=[...C].sort((a,b)=>b.e-a.e).slice(0,5).map((c,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(c.n)}</b><small>${esc(c.ni)} · ${c.p} · ${fmt(c.f)} followers</small></div><span class="er">${c.e.toFixed(1)}%</span></li>`).join('');
+$('#tiers').innerHTML=tierAvg.map((t,i)=>`<div class="tier"><span>${t.l}</span><div class="track"><div class="fill${i===0?' top':''}" style="width:${t.e/maxE*100}%">${t.e.toFixed(1)}%</div></div></div>`).join('')+`<p class="note">Followers · ${tierAvg.map(t=>t.n).join(' / ')} accounts per group</p>`;
+$('#lb').innerHTML=[...C].sort((a,b)=>b.e-a.e).slice(0,5).map((c,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(c.n)} ${TP(c)}</b><small>${esc(c.ni)} · ${c.p} · ${fmt(c.f)} followers</small></div><span class="er">${c.e.toFixed(1)}%</span></li>`).join('');
 
 /* ---------- creators table ---------- */
-let pf='All',sk='e',sd=-1;
+let pf='All',kf='all',sk='e',sd=-1;
+$('#ktype').innerHTML=[['all','All'],['creator','Creators'],['biz','Small businesses']].map(([k,l])=>`<button type="button" aria-pressed="${k==='all'}" data-k="${k}">${l}</button>`).join('');
+$('#ktype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kf=b.dataset.k;$('#ktype').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rows()});
 $('#plat').innerHTML=['All',...PLATS].map(p=>`<button type="button" aria-pressed="${p==='All'}" data-p="${p}">${p}</button>`).join('');
 $('#niche').innerHTML='<option value="">All niches</option>'+NICHES.map(n=>`<option>${n}</option>`).join('');
 function rows(){
  const q=$('#q').value.trim().toLowerCase(),ni=$('#niche').value;
- const list=C.filter(c=>(pf==='All'||c.p===pf)&&(!ni||c.ni===ni)&&(!q||(c.n+c.h+c.ni).toLowerCase().includes(q))).sort((a,b)=>(a[sk]-b[sk])*sd);
- $('#rows').innerHTML=list.map(c=>`<tr><td><div class="who"><div class="av">${initials(c.n)}</div><div><b>${esc(c.n)}</b><small>${esc(c.h)}</small></div></div></td><td>${c.p}</td><td><span class="pill">${esc(c.ni)}</span></td><td class="num">${fmt(c.f)}</td><td class="num"><div class="erc${c.e>=8?' hi':''}"><span class="mini"><i style="width:${c.e/12*100}%"></i></span>${c.e.toFixed(1)}%</div></td><td class="num">${fmt(c.v)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">No creators match those filters.</td></tr>';
+ const list=C.filter(c=>(kf==='all'||c.k===kf)&&(pf==='All'||c.p===pf)&&(!ni||c.ni===ni)&&(!q||(c.n+c.h+c.ni).toLowerCase().includes(q))).sort((a,b)=>(a[sk]-b[sk])*sd);
+ $('#rows').innerHTML=list.map(c=>`<tr><td><div class="who"><div class="av">${initials(c.n)}</div><div><b>${esc(c.n)}</b><small>${esc(c.h)} ${TP(c)}</small></div></div></td><td>${c.p}</td><td><span class="pill">${esc(c.ni)}</span></td><td class="num">${fmt(c.f)}</td><td class="num"><div class="erc${c.e>=8?' hi':''}"><span class="mini"><i style="width:${c.e/12*100}%"></i></span>${c.e.toFixed(1)}%</div></td><td class="num">${fmt(c.v)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">No accounts match those filters.</td></tr>';
  $('#count').textContent=list.length+' of '+C.length;
  document.querySelectorAll('th button').forEach(b=>{b.textContent=b.textContent.replace(/ [↑↓]$/,'')+(b.dataset.s===sk?(sd<0?' ↓':' ↑'):'')});
 }
@@ -614,15 +659,15 @@ document.querySelectorAll('th button').forEach(b=>b.addEventListener('click',()=
 const TYPES=['Reels','Carousels','Stories','Shorts','Long-form','Lives','Static posts'];
 const OPEN=['Paid partnerships','Gifted products','UGC','Affiliate','Collabs'];
 const COMMS=['Black-owned','Latino-owned','Women-owned','LGBTQ+-owned','Veteran-owned','Asian American-owned','Indigenous-owned','Immigrant-owned','Disability-owned'];
-const DEF={biz:'Jordan Lee Studio',btype:'Content studio',city:'Atlanta, GA',comms:['Black-owned'],name:'Jordan Lee',handle:'@jordanbuilds',plat:'Instagram',fol:2400,er:6.8,niche:'AI & tech',types:['Reels','Carousels'],open:['Paid partnerships','UGC'],bio:'Practical AI workflows for busy people. Short tutorials, honest tool comparisons.'};
+const DEF={role:'Small business',biz:'Jordan Lee Studio',btype:'Content studio',city:'Atlanta, GA',comms:['Black-owned'],name:'Jordan Lee',handle:'@jordanbuilds',plat:'Instagram',fol:2400,er:6.8,niche:'AI & tech',types:['Reels','Carousels'],open:['Paid partnerships','UGC'],bio:'Practical AI workflows for busy people. Short tutorials, honest tool comparisons.'};
 let P={...DEF,...load('gradus.profile',{})};
 const chipSet=(el,all,sel)=>{el.innerHTML=all.map(t=>`<button type="button" class="chip" aria-pressed="${sel.includes(t)}">${t}</button>`).join('')};
 const chipVal=el=>[...el.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);
 document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;if(c.closest('#obBody'))return;const g=c.parentElement;if(g.id==='bSize'){g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c))}else c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');if(g.id==='bSize')matchBrief();if(g.closest('#pf'))preview()});
 $('#pNiche').innerHTML=NICHES.map(n=>`<option>${n}</option>`).join('');
 $('#bNiche').innerHTML=NICHES.map(n=>`<option>${n}</option>`).join('');
-function fillProfile(){$('#pName').value=P.name;$('#pHandle').value=P.handle;$('#pPlat').value=P.plat;$('#pFol').value=P.fol;$('#pEr').value=P.er;$('#pNiche').value=P.niche;$('#pBio').value=P.bio;$('#pBiz').value=P.biz||'';$('#pType').value=P.btype||'';$('#pCity').value=P.city||'';chipSet($('#pComms'),COMMS,P.comms||[]);chipSet($('#pTypes'),TYPES,P.types);chipSet($('#pOpen'),OPEN,P.open)}
-function readProfile(){return{name:$('#pName').value.trim(),handle:$('#pHandle').value.trim(),plat:$('#pPlat').value,fol:+$('#pFol').value||0,er:+$('#pEr').value||0,niche:$('#pNiche').value,types:chipVal($('#pTypes')),open:chipVal($('#pOpen')),bio:$('#pBio').value.trim(),biz:$('#pBiz').value.trim(),btype:$('#pType').value.trim(),city:$('#pCity').value.trim(),comms:chipVal($('#pComms'))}}
+function fillProfile(){$('#pRole').value=P.role||'Small business';$('#pName').value=P.name;$('#pHandle').value=P.handle;$('#pPlat').value=P.plat;$('#pFol').value=P.fol;$('#pEr').value=P.er;$('#pNiche').value=P.niche;$('#pBio').value=P.bio;$('#pBiz').value=P.biz||'';$('#pType').value=P.btype||'';$('#pCity').value=P.city||'';chipSet($('#pComms'),COMMS,P.comms||[]);chipSet($('#pTypes'),TYPES,P.types);chipSet($('#pOpen'),OPEN,P.open)}
+function readProfile(){return{role:$('#pRole').value,name:$('#pName').value.trim(),handle:$('#pHandle').value.trim(),plat:$('#pPlat').value,fol:+$('#pFol').value||0,er:+$('#pEr').value||0,niche:$('#pNiche').value,types:chipVal($('#pTypes')),open:chipVal($('#pOpen')),bio:$('#pBio').value.trim(),biz:$('#pBiz').value.trim(),btype:$('#pType').value.trim(),city:$('#pCity').value.trim(),comms:chipVal($('#pComms'))}}
 function preview(){
  const d=readProfile(),t=TIERS.findIndex(([,a,b])=>d.fol>=a&&d.fol<b),ta=tierAvg[Math.max(0,t)];
  const diff=d.er-ta.e;
@@ -631,7 +676,7 @@ function preview(){
  <p style="margin-top:16px;font-size:15px">${diff>=0?'<b>'+diff.toFixed(1)+' points above</b>':'<b>'+Math.abs(diff).toFixed(1)+' points below</b>'} the ${esc(ta.l)} average of ${ta.e.toFixed(1)}%.</p>
  <div class="chips" style="margin-top:14px">${d.types.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`;
 }
-function head(){$('#meAv').textContent=initials(P.name);$('#meName').textContent=P.name||'Your profile';$('#meHandle').textContent=P.handle||'Set up'}
+function head(){$('#meAv').textContent=initials(P.role==='Creator'?P.name:(P.biz||P.name));$('#meName').textContent=(P.role==='Creator'?P.name:(P.biz||P.name))||'Your profile';$('#meHandle').textContent=(P.role||'Small business')+(P.handle?' · '+P.handle:'')}
 $('#pf').addEventListener('input',preview);
 $('#pf').addEventListener('submit',e=>{e.preventDefault();P={...P,...readProfile()};P.at=new Date().toLocaleString();save('gradus.profile',P);head();savedAt();renderIdeas();renderHome();syncConnect();toast('Profile saved')});
 const savedAt=()=>{$('#savedAt').textContent=P.at?'Last saved '+P.at:''};
@@ -709,7 +754,7 @@ $('#cmp').innerHTML=[['Under 5k',small],['5k – 10k',mid],['10k – 15k',big]].
 const SIZES=[['Any size',0,1e9],['Under 2.5k',0,2500],['2.5k – 5k',2500,5000],['5k – 15k',5000,1e9]];
 $('#bSize').innerHTML=SIZES.map((s,i)=>`<button type="button" class="chip" aria-pressed="${i===0}">${s[0]}</button>`).join('');
 $('#bNiche').value='AI & tech';
-function matched(){const sz=SIZES.find(s=>s[0]===chipVal($('#bSize'))[0])||SIZES[0];return C.filter(c=>c.ni===$('#bNiche').value&&c.f>=sz[1]&&c.f<sz[2])}
+function matched(){const sz=SIZES.find(s=>s[0]===chipVal($('#bSize'))[0])||SIZES[0];return C.filter(c=>c.k==='creator'&&c.ni===$('#bNiche').value&&c.f>=sz[1]&&c.f<sz[2])}
 function matchBrief(){const m=matched();$('#match').innerHTML=`<b>${m.length} matching creator${m.length===1?'':'s'}</b>${m.slice(0,4).map(c=>`<span class="pill">${esc(c.n)} · ${c.e.toFixed(1)}%</span>`).join('')}`}
 $('#bNiche').addEventListener('change',matchBrief);matchBrief();
 $('#brief').addEventListener('submit',e=>{
@@ -720,14 +765,14 @@ $('#brief').addEventListener('submit',e=>{
 
 /* ---------- home & ladder ---------- */
 let friends=load('gradus.friends',[]),scope='niche';
-const meRow=()=>({n:P.name||'You',h:P.handle,p:P.plat,ni:P.niche,f:P.fol,e:P.er,you:1});
+const meRow=()=>({k:P.role==='Creator'?'creator':'biz',n:(P.role==='Creator'?P.name:P.biz)||'You',h:P.handle,p:P.plat,ni:P.niche,f:P.fol,e:P.er,you:1});
 function pool(all){return C.filter(c=>all||c.ni===P.niche)}
 function ahead(){const a=pool(scope==='all').filter(c=>c.f>P.fol).sort((x,y)=>x.f-y.f);return a.length?a:C.filter(c=>c.f>P.fol).sort((x,y)=>x.f-y.f)}
-const card=(c,act)=>`<div class="cc"><div class="top"><div class="av">${initials(c.n)}</div><div><b>${esc(c.n)}</b><small>${esc(c.h)} · ${c.p}</small></div></div><dl><dt>Followers</dt><dd>${fmt(c.f)}</dd><dt>Engagement</dt><dd>${c.e.toFixed(1)}%</dd><dt>Avg views</dt><dd>${fmt(c.v)}</dd></dl>${act}</div>`;
+const card=(c,act)=>`<div class="cc"><div class="top"><div class="av">${initials(c.n)}</div><div><b>${esc(c.n)}</b><small>${esc(c.h)} · ${c.p}</small><div style="margin-top:4px">${TP(c)}</div></div></div><dl><dt>Followers</dt><dd>${fmt(c.f)}</dd><dt>Engagement</dt><dd>${c.e.toFixed(1)}%</dd><dt>Avg views</dt><dd>${fmt(c.v)}</dd></dl>${act}</div>`;
 function renderHome(){
  const up=ahead().slice(0,4),below=C.filter(c=>c.f<=P.fol).sort((a,b)=>b.f-a.f).slice(0,2);
  const rungs=[...below.reverse(),meRow(),...up.slice(0,3)];
- $('#climb').innerHTML=rungs.map(c=>`<div class="rung${c.you?' you':''}"><div class="av">${esc(initials(c.n))}</div><div><b>${c.you?'You':esc(c.n)}</b><small>${esc(c.ni)}</small></div><small>${fmt(c.f)}</small></div>`).join('');
+ $('#climb').innerHTML=rungs.map(c=>`<div class="rung${c.you?' you':''}"><div class="av">${esc(initials(c.n))}</div><div><b>${c.you?'You':esc(c.n)}</b><small>${c.k==='biz'?'Small business':'Creator'} · ${esc(c.ni)}</small></div><small>${fmt(c.f)}</small></div>`).join('');
  $('#nextLvl').innerHTML=up.map(c=>card(c,`<div class="gap">${fmt(c.f-P.fol)} followers ahead of you</div>`)).join('')||'<p class="note">You are at the top of this niche.</p>';
  const peers=C.filter(c=>Math.abs(c.f-P.fol)<1500&&!up.includes(c)).slice(0,4);
  $('#friends').innerHTML=peers.map(c=>card(c,`<button class="btn" type="button" data-fr="${esc(c.h)}" aria-pressed="${friends.includes(c.h)}">${friends.includes(c.h)?'Following':'Follow'}</button>`)).join('')||'<p class="note">No creators at your level yet.</p>';
@@ -741,28 +786,38 @@ const READS=[
 ];
 $('#reads').innerHTML=READS.map((r,i)=>`<button class="rd${i===0?' feat':''}" aria-expanded="false" type="button"><small>${r.m}</small><b style="margin-top:6px">${esc(r.t)}</b><p>${esc(r.d)}</p><ul class="more">${r.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></button>`).join('');
 $('#reads').addEventListener('click',e=>{const b=e.target.closest('.rd');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+let lview=null;
+function showLadder(k){lview=k;document.querySelectorAll('#lsw button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l===k));$('#ld-creator').hidden=k!=='creator';$('#ld-biz').hidden=k!=='biz'}
 function renderLadder(){
- const L=[...pool(scope==='all'),meRow()].sort((a,b)=>b.f-a.f),mx=Math.max(...L.map(c=>c.f)),pos=L.findIndex(c=>c.you);
- $('#ladIntro').textContent=`You're number ${pos+1} of ${L.length} in ${scope==='all'?'the whole network':P.niche}. ${pos?fmt(L[pos-1].f-P.fol)+' followers to the next rung.':'You lead this ladder.'}`;
- $('#ladder').innerHTML=L.map((c,i)=>`<li class="${c.you?'you':''}"><span class="lv">#${i+1}</span><div><b>${c.you?'You · '+esc(c.n):esc(c.n)}</b><small>${esc(c.ni)} · ${c.p} · ${c.e.toFixed(1)}%</small></div><div class="bar"><i style="width:${c.f/mx*100}%"></i></div><span class="num">${fmt(c.f)}</span></li>`).join('');
+ const me=meRow(),where=scope==='all'?'the whole network':P.niche;
+ ['creator','biz'].forEach(k=>{
+  const L=[...pool(scope==='all').filter(c=>c.k===k),...(me.k===k?[me]:[])].sort((a,b)=>b.f-a.f),mx=Math.max(1,...L.map(c=>c.f)),pos=L.findIndex(c=>c.you),others=L.filter(c=>!c.you);
+  const name=k==='biz'?'small businesses':'creators';
+  $('#ls-'+k).textContent=`${others.length} ${name} in ${where}${me.k===k?' · you\'re #'+(pos+1):''}`;
+  $('#lf-'+k).innerHTML=[[others.length,name.charAt(0).toUpperCase()+name.slice(1)],[others.length?avg(others.map(c=>c.e)).toFixed(1)+'%':'–','Average engagement'],[me.k===k?(pos?fmt(L[pos-1].f-me.f):'Top'):(others[0]?fmt(others[0].f):'–'),me.k===k?(pos?'Followers to your next rung':'You lead this ladder'):'Followers at the top']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
+  $('#lad-'+k).innerHTML=L.length?L.map((c,i)=>`<li class="${c.you?'you':''}"><span class="lv">#${i+1}</span><div><b>${c.you?'You · '+esc(c.n):esc(c.n)}</b><small>${esc(c.ni)} · ${c.p} · ${c.e.toFixed(1)}%</small></div><div class="bar"><i style="width:${c.f/mx*100}%"></i></div><span class="num">${fmt(c.f)}</span></li>`).join(''):`<li><span></span><div>No ${name} in ${esc(where)} yet. Switch to Everyone.</div></li>`;
+ });
+ if(!lview)showLadder(me.k);
 }
+['mouseenter','focus','click'].forEach(ev=>document.querySelectorAll('#lsw button').forEach(b=>b.addEventListener(ev,()=>showLadder(b.dataset.l))));
 $('#ladScope').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scope=b.dataset.x;$('#ladScope').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLadder();renderHome()});
 
 /* ---------- onboarding ---------- */
-let st=0;const O={niche:P.niche,plat:P.plat,fol:P.fol,goal:P.goal||10000,why:P.why||'Paid partnerships',city:P.city||'Atlanta, GA',comms:[...(P.comms||[])]};
+let st=0;const O={role:P.role||'Small business',biz:P.biz||'',btype:P.btype||'',niche:P.niche,plat:P.plat,fol:P.fol,goal:P.goal||10000,why:P.why||'Paid partnerships',city:P.city||'Atlanta, GA',comms:[...(P.comms||[])]};
 const OB=[
- ()=>`<h1>Tell us your vision</h1><p class="note big">Pick the niche that fits what you create.</p><div class="opts" data-k="niche">${NICHES.map(n=>`<button type="button" class="chip" aria-pressed="${O.niche===n}">${n}</button>`).join('')}</div>`,
+ ()=>`<h1>Who's signing up?</h1><p class="note big">Gradus works a little differently for each. Businesses that only want to hire creators can <a href="#brands">send a brief</a> instead.</p><div class="opts big2" data-k="role">${['Small business','Creator'].map(n=>`<button type="button" class="chip" aria-pressed="${O.role===n}"><b>${n}</b><small>${n==='Creator'?'I make content and grow an audience':'I run a shop, studio or service'}</small></button>`).join('')}</div>`,
+ ()=>`<h1>Tell us your vision</h1><p class="note big">Pick the niche that fits what you ${O.role==='Creator'?'create':'sell'}.</p><div class="opts" data-k="niche">${NICHES.map(n=>`<button type="button" class="chip" aria-pressed="${O.niche===n}">${n}</button>`).join('')}</div>`,
  ()=>`<h1>Where you post</h1><p class="note big">Your main platform. You can add others later.</p><div class="opts" data-k="plat">${PLATS.map(n=>`<button type="button" class="chip" aria-pressed="${O.plat===n}">${n}</button>`).join('')}</div>`,
- ()=>`<h1>Where you're based</h1><p class="note big">Your city and communities, so we can find local grants, consultants and networks.</p><label for="obCity">City</label><input id="obCity" list="cities" value="${esc(O.city)}"><label style="margin-top:20px">Communities (optional, pick any)</label><div class="opts" data-k="comms" data-multi="1">${COMMS.map(n=>`<button type="button" class="chip" aria-pressed="${O.comms.includes(n)}">${n}</button>`).join('')}</div>`,
+ ()=>`<h1>Where you're based</h1><p class="note big">Your city and communities, so we can find local grants, consultants and networks.</p>${O.role==='Creator'?'':`<div class="grid2" style="margin-bottom:20px"><div><label for="obBiz">Business name</label><input id="obBiz" value="${esc(O.biz)}"></div><div><label for="obType">What you do</label><input id="obType" value="${esc(O.btype)}" placeholder="e.g. bakery, salon"></div></div>`}<label for="obCity">City</label><input id="obCity" list="cities" value="${esc(O.city)}"><label style="margin-top:20px">Communities (optional, pick any)</label><div class="opts" data-k="comms" data-multi="1">${COMMS.map(n=>`<button type="button" class="chip" aria-pressed="${O.comms.includes(n)}">${n}</button>`).join('')}</div>`,
  ()=>`<h1>Where you are</h1><p class="note big">Roughly how many followers do you have today?</p><label for="obFol">Followers</label><input id="obFol" type="number" min="0" inputmode="numeric" value="${O.fol}">`,
  ()=>`<h1>Where you're going</h1><p class="note big">Set a follower goal and what you want it to unlock.</p><div class="grid2"><div><label for="obGoal">Follower goal</label><input id="obGoal" type="number" min="0" inputmode="numeric" value="${O.goal}"></div><div><label for="obWhy">I want to unlock</label><select id="obWhy">${OPEN.concat(['A full-time income','A community']).map(o=>`<option${o===O.why?' selected':''}>${o}</option>`).join('')}</select></div></div>`
 ];
 function renderOb(){$('#steps').innerHTML=OB.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('');$('#obBody').innerHTML=`<span class="note">Step ${st+1} of ${OB.length}</span>`+OB[st]();$('#obBack').style.visibility=st?'visible':'hidden';$('#obNext').textContent=st===OB.length-1?'Finish':'Continue'}
-$('#obBody').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const g=c.parentElement;if(g.dataset.multi){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');O[g.dataset.k]=chipVal(g);return}g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));O[g.dataset.k]=c.textContent});
-$('#obBody').addEventListener('input',e=>{if(e.target.id==='obFol')O.fol=+e.target.value||0;if(e.target.id==='obGoal')O.goal=+e.target.value||0;if(e.target.id==='obWhy')O.why=e.target.value;if(e.target.id==='obCity')O.city=e.target.value});
+$('#obBody').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const g=c.parentElement;if(g.dataset.multi){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');O[g.dataset.k]=chipVal(g);return}g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));O[g.dataset.k]=g.dataset.k==='role'?c.querySelector('b').textContent:c.textContent});
+$('#obBody').addEventListener('input',e=>{if(e.target.id==='obFol')O.fol=+e.target.value||0;if(e.target.id==='obGoal')O.goal=+e.target.value||0;if(e.target.id==='obWhy')O.why=e.target.value;if(e.target.id==='obCity')O.city=e.target.value;if(e.target.id==='obBiz')O.biz=e.target.value;if(e.target.id==='obType')O.btype=e.target.value});
 $('#obBody').addEventListener('change',e=>{if(e.target.id==='obWhy')O.why=e.target.value});
 $('#obBack').addEventListener('click',()=>{st=Math.max(0,st-1);renderOb()});
-$('#obNext').addEventListener('click',()=>{if(st<OB.length-1){st++;renderOb();return}Object.assign(P,{city:O.city.trim()||P.city,comms:O.comms,niche:O.niche,plat:O.plat,fol:O.fol,goal:O.goal,why:O.why,at:new Date().toLocaleString()});save('gradus.profile',P);fillProfile();preview();head();savedAt();renderIdeas();renderHome();syncConnect();st=0;location.hash='#home';toast('You\'re all set')});
+$('#obNext').addEventListener('click',()=>{if(st<OB.length-1){st++;renderOb();return}Object.assign(P,{role:O.role,biz:O.biz.trim()||P.biz,btype:O.btype.trim()||P.btype,city:O.city.trim()||P.city,comms:O.comms,niche:O.niche,plat:O.plat,fol:O.fol,goal:O.goal,why:O.why,at:new Date().toLocaleString()});save('gradus.profile',P);fillProfile();preview();head();savedAt();renderIdeas();renderHome();syncConnect();st=0;location.hash='#home';toast('You\'re all set')});
 
 /* ---------- live backend (Claude + Tavily) ---------- */
 let LIVE=false,CLAUDE=false;
