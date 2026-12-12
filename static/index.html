@@ -452,7 +452,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <b id="sc">0<small>/100</small></b>
     <p id="scv" style="margin-top:8px;font-weight:600"></p>
     <ul class="rules" id="rl"></ul>
-    <div class="live" hidden><button class="btn ink" type="button" id="rwBtn" style="margin-top:18px">Get rewrites from Claude</button><div id="rw"></div></div>
+    <div class="live claude" hidden><button class="btn ink" type="button" id="rwBtn" style="margin-top:18px">Get rewrites from Claude</button><div id="rw"></div></div>
    </div>
   </div>
  </div>
@@ -677,7 +677,7 @@ $('#det').addEventListener('click',async e=>{
  if(e.target.id==='del'){mine=mine.filter(x=>x.id!==cur);save('gradus.ideas',mine);cur='';renderIdeas();toast('Idea deleted')}
 });
 $('#gen').addEventListener('submit',async e=>{
- e.preventDefault();if(LIVE&&await liveIdea())return;const t=$('#topic').value.trim()||P.niche.toLowerCase();const f=$('#fmt').value,T=TPL[f];
+ e.preventDefault();if(LIVE&&CLAUDE&&await liveIdea())return;const t=$('#topic').value.trim()||P.niche.toLowerCase();const f=$('#fmt').value,T=TPL[f];
  const k=Math.floor(Math.random()*T.h.length),r=sizeReach(),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
  const it={id:'m'+Date.now(),mine:1,t:cap(f==='Comparison'?t+': two ways compared':f==='Hack'?'The '+t+' shortcut':f==='Myth vs fact'?t+' myths, tested':f==='Day in the life'?'A day of '+t:'How to get '+t+' right'),tag:f+' · '+P.niche,lo:r[0],hi:r[1],hook:cap(T.h[k].replaceAll('{t}',t)),out:T.o.map(s=>s.replaceAll('{t}',t)),why:T.w,bd:['Puts the payoff or tension in the first line.','Three beats: problem, turn, result.',P.types.includes('Carousels')&&!P.types.includes('Reels')?'For a carousel, put the hook on slide one in large type.':'A trending sound at low volume under your voice.']};
  mine.unshift(it);save('gradus.ideas',mine);cur=it.id;$('#topic').value='';renderIdeas();toast('New idea added');
@@ -765,7 +765,7 @@ $('#obBack').addEventListener('click',()=>{st=Math.max(0,st-1);renderOb()});
 $('#obNext').addEventListener('click',()=>{if(st<OB.length-1){st++;renderOb();return}Object.assign(P,{city:O.city.trim()||P.city,comms:O.comms,niche:O.niche,plat:O.plat,fol:O.fol,goal:O.goal,why:O.why,at:new Date().toLocaleString()});save('gradus.profile',P);fillProfile();preview();head();savedAt();renderIdeas();renderHome();syncConnect();st=0;location.hash='#home';toast('You\'re all set')});
 
 /* ---------- live backend (Claude + Tavily) ---------- */
-let LIVE=false;
+let LIVE=false,CLAUDE=false;
 const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?String(u):'#';
 async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||('Error '+r.status));return j}
 const creator=()=>({niche:P.niche,platform:P.plat,followers:P.fol,engagement:P.er,types:P.types});
@@ -850,7 +850,7 @@ $('#slist').addEventListener('input',e=>{const t=e.target;if(t.dataset.nt){saved
 $('#cTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#cTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#c-find').hidden=b.dataset.t!=='find';$('#c-saved').hidden=b.dataset.t!=='saved';if(b.dataset.t==='find'&&cmap)setTimeout(()=>cmap.invalidateSize(),50)});
 function renderConnect(){showList();renderSaved()}
 syncConnect();setKind('grant');renderSaved();
-fetch('/api/status').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.live)return;LIVE=true;document.querySelectorAll('.live').forEach(x=>x.hidden=false);loadTrends();showList()}).catch(()=>{});
+fetch('/api/status').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.live)return;LIVE=true;CLAUDE=!!d.claude;document.querySelectorAll('.live').forEach(x=>x.hidden=x.classList.contains('claude')&&!CLAUDE);loadTrends();showList()}).catch(()=>{});
 
 /* ---------- routing ---------- */
 const PAGES=['home','connect','ladder','overview','creators','ideas','brands','profile','start'];

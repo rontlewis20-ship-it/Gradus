@@ -16,6 +16,7 @@ Endpoints (all POST JSON, all cite the web pages they used):
 from __future__ import annotations
 
 import json
+import re
 import os
 import threading
 import time
@@ -174,6 +175,26 @@ def search(query: str, *, news: bool = False, n: int = 6) -> list[dict]:
     return [{"title": r.get("title", ""), "url": r.get("url", ""), "content": (r.get("content") or "")[:900]} for r in results]
 
 
+def has_claude() -> bool:
+    return bool(os.getenv("ANTHROPIC_API_KEY"))
+
+
+def snippet(text: str, limit: int = 240, title: str = "") -> str:
+    text = re.sub(r"[#*_`>|]+", " ", text or "")
+    text = " ".join(text.split())
+    if title and text.lower().startswith(" ".join(title.split()).lower()):
+        text = text[len(" ".join(title.split())):].lstrip(" -:—|")
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0]
+    return cut.rstrip(".,;:") + "…"
+
+
+def need_claude():
+    if not has_claude():
+        raise HTTPException(503, "This needs Claude. Add ANTHROPIC_API_KEY to .env and restart the server.")
+
+
 def render(results: list[dict]) -> str:
     return "\n\n".join(f"[{i + 1}] {r['title']}\nURL: {r['url']}\n{r['content']}" for i, r in enumerate(results))
 
@@ -281,7 +302,9 @@ def geocode_one(text: str):
 @app.get("/api/status")
 def status():
     missing = [k for k in ("ANTHROPIC_API_KEY", "TAVILY_API_KEY") if not os.getenv(k)]
-    return {"live": not missing, "missing": missing, "model": MODEL}
+    # Live search needs only Tavily; Claude adds summaries, ideas and hook rewrites on top.
+    return {"live": bool(os.getenv("TAVILY_API_KEY")), "claude": has_claude(), "missing": missing,
+            "model": MODEL if has_claude() else ""}
 
 
 @app.post("/api/trends")
@@ -289,6 +312,9 @@ def trends(c: Creator):
     results = search(f"{c.niche} news this week", news=True, n=8)
     if not results:
         return {"trends": []}
+    if not has_claude():
+        return {"trends": [{"title": r["title"], "summary": snippet(r["content"], title=r["title"]), "angle": "", "source_url": r["url"]}
+                           for r in results[:4]]}
     out: Trends = ask(sys(), f"Creator: {who(c)}.\n\nWeb results:\n{render(results)}\n\n"
                       "Pick the 4 results most useful as video material for this creator.", Trends)
     urls = {r["url"] for r in results}
@@ -297,6 +323,7 @@ def trends(c: Creator):
 
 @app.post("/api/idea")
 def idea(r: IdeaReq):
+    need_claude()
     topic = r.topic.strip() or r.niche
     results = search(f"{topic} {r.niche} latest", news=True, n=5) + search(f"{topic} {r.platform} viral video ideas", n=3)
     out: Idea = ask(sys(), f"Creator: {who(r)}.\nTopic: {topic}. Format: {r.format}.\n\n"
@@ -311,6 +338,9 @@ def idea(r: IdeaReq):
 @app.post("/api/brands")
 def brands(c: Creator):
     results = search(f"{c.niche} brands micro influencer creator program ambassador", n=8)
+    if not has_claude():
+        return {"brands": [{"name": r["title"], "what": snippet(r["content"], title=r["title"]), "why_fit": "", "pitch": "",
+                            "source_url": r["url"]} for r in results[:5]]}
     out: Brands = ask(sys(), f"Creator: {who(c)}.\n\nWeb results:\n{render(results)}\n\n"
                       "List up to 5 real brands named in the results that work with small creators in this niche. "
                       "Skip agencies, platforms and listicles that name no brand.", Brands)
@@ -323,6 +353,10 @@ def connect(r: ConnectReq):
     results = multi_search(queries(r))
     if not results:
         return {"listings": [], "queries": queries(r)}
+    if not has_claude():
+        blank = dict(amount="", deadline="", eligibility="", address="", neighborhood="", website="", phone="")
+        return {"listings": [{"name": x["title"], "summary": snippet(x["content"], 320, x["title"]), **blank, "source_url": x["url"]}
+                             for x in results[:8]], "queries": queries(r)}
     who_line = (f"Business: {r.business or 'a small business'}"
                 + (f", part of these communities: {', '.join(r.communities)}" if r.communities else "")
                 + f". City: {r.city}.")
@@ -349,6 +383,7 @@ def geocode(g: GeoReq):
 
 @app.post("/api/hook")
 def hook(h: HookReq):
+    need_claude()
     out: HookReview = ask(
         "You coach short-form video creators on the first line of their videos. Be direct and specific.",
         f"Niche: {h.niche}\nHook: {h.hook}\n\nScore it for stopping the scroll in the first two seconds, "
